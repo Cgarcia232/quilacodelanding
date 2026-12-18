@@ -57,6 +57,8 @@ const servicios = await serviciosOrdenados();
 </section>
 
 <script>
+  import { dominioRecibeCorreo, esDesechable, formatoValido, sugerencia } from '../lib/correo.ts';
+
   const seccion = document.querySelector<HTMLElement>('#contacto')!;
   const correo = seccion.dataset.correo!;
   const form = seccion.querySelector<HTMLFormElement>('form')!;
@@ -72,6 +74,23 @@ const servicios = await serviciosOrdenados();
     mensaje: 'Escribe tu consulta para continuar.',
   };
   let enviando = false;
+  let corregido = ''; // correo para el que ya se ofreció una corrección
+
+  /** Devuelve un mensaje si el correo no sirve para responder, o '' si está bien. */
+  async function revisarCorreo(c: string): Promise<string> {
+    if (!formatoValido(c)) return 'Revisa tu correo: debe ser como nombre@ejemplo.cl.';
+    if (esDesechable(c)) return 'Ese es un correo temporal. Escribe uno que revises, para poder responderte.';
+    const otro = sugerencia(c);
+    if (otro && corregido !== c) {
+      corregido = c;
+      return `¿Quisiste decir ${otro}? Corrígelo, o vuelve a apretar Enviar si tu correo está bien.`;
+    }
+    aviso.textContent = 'Revisando tu correo…';
+    const recibe = await dominioRecibeCorreo(c);
+    if (recibe === false)
+      return `No encontramos "${c.slice(c.lastIndexOf('@') + 1)}": revisa lo que va después de la @.`;
+    return '';
+  }
 
   // La consulta llega directo a sitio.email por Web3Forms, sin salir de la página
   async function enviarDirecto(nombre: string) {
@@ -110,7 +129,7 @@ const servicios = await serviciosOrdenados();
     }
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (enviando) return;
     const nombres = ['nombre', 'correo', 'telefono', 'mensaje'];
@@ -129,9 +148,23 @@ const servicios = await serviciosOrdenados();
       campo(vacios[0]).focus();
       return;
     }
+    const submitter = e.submitter as HTMLButtonElement | null;
+    if (submitter?.value !== 'whatsapp') {
+      enviando = true;
+      enviar.disabled = true;
+      const problema = await revisarCorreo(campo('correo').value.trim());
+      enviando = false;
+      enviar.disabled = false;
+      if (problema) {
+        campo('correo').setAttribute('aria-invalid', 'true');
+        aviso.textContent = problema;
+        campo('correo').focus();
+        return;
+      }
+    }
     const nombre = campo('nombre').value.trim();
     const texto = `Hola, soy ${nombre}.\n\nConsulta sobre: ${campo('servicio').value}.\n\n${campo('mensaje').value.trim()}`;
-    if ((e.submitter as HTMLButtonElement | null)?.value === 'whatsapp') {
+    if (submitter?.value === 'whatsapp') {
       window.open(`https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
       aviso.textContent = `Abrimos WhatsApp con el mensaje escrito. Si no se abrió, escríbenos a ${correo}.`;
     } else {

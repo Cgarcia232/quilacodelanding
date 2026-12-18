@@ -6,7 +6,14 @@ export const enlaceWhatsapp = (texto: string) => `https://wa.me/${sitio.whatsapp
 /** 56912345678 -> +56 9 1234 5678 */
 export const telefonoLegible = (n: string) => `+${n.replace(/^56(9)(\d{4})(\d{4})$/, '56 $1 $2 $3')}`;
 
-export const absoluta = (ruta: string) => new URL(ruta, sitio.url).href;
+/**
+ * Ruta interna del sitio: '/servicios/' -> '/servicios/' en quilacode.cl,
+ * o '/quilacodelanding/servicios/' cuando el sitio vive en una subcarpeta (GitHub Pages).
+ */
+export const ruta = (r: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + r;
+
+/** Dirección completa, con dominio, de una ruta interna. */
+export const absoluta = (r: string) => new URL(ruta(r), import.meta.env.SITE).href;
 
 export async function serviciosOrdenados() {
   return (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);

@@ -2,9 +2,9 @@
   "name": "Quilacode",
   "short_name": "Quilacode",
   "lang": "es-CL",
-  "start_url": "/",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#f4f4f2",
   "theme_color": "#1f3236",
-  "icons": [{ "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" }]
+  "icons": [{ "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }]
 }

@@ -1,8 +1,7 @@
-# Compila el sitio en cada cambio para detectar errores antes de publicar.
+# Compila el sitio en cada propuesta de cambio (pull request) para detectar errores antes de publicar.
+# Los cambios en main los compila y publica publicar.yml.
 name: Revisión
 on:
-  push:
-    branches: [main]
   pull_request:
 jobs:
   compilar:

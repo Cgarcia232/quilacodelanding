@@ -7,10 +7,9 @@ if (!/^https:\/\/[^/]+$/.test(sitio.url)) errores.push('sitio.url debe ser como 
 if (!/^[^@\s]+@[^@\s]+\.[a-z]+$/i.test(sitio.email)) errores.push('sitio.email no parece un correo');
 if (sitio.whatsapp && !/^\d{10,15}$/.test(sitio.whatsapp))
   errores.push('sitio.whatsapp lleva solo números y el código de país, como 56912345678');
-if (!sitio.formulario)
-  errores.push(`sitio.formulario: falta la clave de web3forms.com; sin ella el formulario no llega a ${sitio.email} (ver README)`);
-
 const ideas = [];
+if (!sitio.formulario)
+  ideas.push(`sitio.formulario: FALTA la clave de web3forms.com; sin ella el formulario no llega a ${sitio.email} (ver README)`);
 if (!sitio.whatsapp) ideas.push('sitio.whatsapp: muchos clientes prefieren escribir por ahí');
 for (const p of equipo) {
   if (!['jpg', 'jpeg', 'png', 'webp'].some((e) => existsSync(`src/assets/equipo/${p.id}.${e}`)))

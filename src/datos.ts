@@ -10,7 +10,7 @@ export const sitio = {
   email: 'info@quilacode.cl',
   /**
    * Clave de Web3Forms (web3forms.com) para que el formulario llegue directo a `email`.
-   * Se pide gratis con ese mismo correo. Sin ella el formulario no envía y el sitio no compila.
+   * Se pide gratis con ese mismo correo. Sin ella el formulario no envía: pide escribir a `email`.
    */
   formulario: '',
   /** Opcional. Solo números, con código de país: 56912345678. Con '' no se muestra. */

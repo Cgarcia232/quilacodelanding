@@ -1,5 +1,5 @@
 ---
-import { serviciosOrdenados } from '../lib/util.ts';
+import { ruta, serviciosOrdenados } from '../lib/util.ts';
 import Muestra from './Muestra.astro';
 const servicios = await serviciosOrdenados();
 ---
@@ -13,7 +13,7 @@ const servicios = await serviciosOrdenados();
           <Muestra de={id} />
           <div class="texto" data-entra="sube">
             <p class="pregunta">{data.pregunta}</p>
-            <h3><a href={`/servicios/${id}/`}>{data.nombre}</a></h3>
+            <h3><a href={ruta(`/servicios/${id}/`)}>{data.nombre}</a></h3>
             <p>{data.resumen}</p>
             <a class="consulta" href="#contacto" data-servicio={data.nombre}>Pregúntanos por esto</a>
           </div>

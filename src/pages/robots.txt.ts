@@ -1,4 +1,3 @@
-import type { APIContext } from 'astro';
+import { absoluta } from '../lib/util.ts';
 
-export const GET = ({ site }: APIContext) =>
-  new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site).href}\n`);
+export const GET = () => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${absoluta('/sitemap-index.xml')}\n`);

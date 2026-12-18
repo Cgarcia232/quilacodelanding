@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Contacto from '../../components/Contacto.astro';
 import Muestra from '../../components/Muestra.astro';
 import Migas from '../../components/Migas.astro';
-import { absoluta, serviciosOrdenados } from '../../lib/util.ts';
+import { absoluta, ruta, serviciosOrdenados } from '../../lib/util.ts';
 
 export async function getStaticPaths() {
   return (await serviciosOrdenados()).map((servicio) => ({ params: { slug: servicio.id }, props: { servicio } }));
@@ -36,7 +36,7 @@ const datos = [
 
 <Base titulo={data.titulo} descripcion={data.descripcion} datos={datos}>
   <header class="contenido">
-    <Migas pasos={[['Inicio', '/'], ['Servicios', '/#servicios']]} actual={data.nombre} />
+    <Migas pasos={[['Inicio', ruta('/')], ['Servicios', ruta('/#servicios')]]} actual={data.nombre} />
     <div class="portadilla">
       <div>
         <h1>{data.nombre}</h1>
@@ -50,7 +50,7 @@ const datos = [
     <article class="prosa"><Content /></article>
     <aside>
       <h2>Otros servicios</h2>
-      <ul>{otros.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombre}</a></li>)}</ul>
+      <ul>{otros.map((s) => <li><a href={ruta(`/servicios/${s.id}/`)}>{s.data.nombre}</a></li>)}</ul>
     </aside>
   </div>
   <Contacto servicio={id} />

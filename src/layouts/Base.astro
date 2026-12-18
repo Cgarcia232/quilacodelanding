@@ -7,7 +7,7 @@ import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import { equipo, sitio } from '../datos.ts';
-import { absoluta } from '../lib/util.ts';
+import { absoluta, ruta } from '../lib/util.ts';
 
 interface Props {
   titulo: string;
@@ -20,7 +20,8 @@ interface Props {
 }
 const { titulo, descripcion, indexar = true, fondoBarra, datos = [] } = Astro.props;
 
-const canonica = absoluta(Astro.url.pathname);
+// Astro.url.pathname ya incluye la subcarpeta, si la hay
+const canonica = new URL(Astro.url.pathname, import.meta.env.SITE).href;
 const imagen = absoluta('/og.png');
 const redes = Object.values(sitio.redes).filter(Boolean);
 
@@ -76,11 +77,11 @@ const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [nego
     <meta property="og:image:alt" content="Logo de Quilacode, startup tecnológica" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={ruta('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={ruta('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
+    <link rel="manifest" href={ruta('/site.webmanifest')} />
+    <link rel="sitemap" href={ruta('/sitemap-index.xml')} />
     <meta name="theme-color" content="#dcebe8" />
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />

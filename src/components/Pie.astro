@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { sitio } from '../datos.ts';
-import { enlaceWhatsapp, serviciosOrdenados } from '../lib/util.ts';
+import { enlaceWhatsapp, ruta, serviciosOrdenados } from '../lib/util.ts';
 const servicios = await serviciosOrdenados();
 const redes = Object.entries(sitio.redes).filter(([, u]) => u);
 const nombreRed: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', github: 'GitHub' };
@@ -12,14 +12,14 @@ const nombreRed: Record<string, string> = { instagram: 'Instagram', facebook: 'F
     <Logo variante="completo" claro class="logo" />
     <div>
       <h2>Servicios</h2>
-      <ul>{servicios.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombre}</a></li>)}</ul>
+      <ul>{servicios.map((s) => <li><a href={ruta(`/servicios/${s.id}/`)}>{s.data.nombre}</a></li>)}</ul>
     </div>
     <div>
       <h2>Quilacode</h2>
       <ul>
-        <li><a href="/#automatizar">Qué automatizamos</a></li>
-        <li><a href="/#nosotros">Nosotros</a></li>
-        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+        <li><a href={ruta('/#automatizar')}>Qué automatizamos</a></li>
+        <li><a href={ruta('/#nosotros')}>Nosotros</a></li>
+        <li><a href={ruta('/#preguntas')}>Preguntas frecuentes</a></li>
         {redes.map(([k, u]) => <li><a href={u} rel="me noopener">{nombreRed[k]}</a></li>)}
       </ul>
     </div>

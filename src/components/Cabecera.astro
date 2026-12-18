@@ -1,25 +1,26 @@
 ---
 import Logo from './Logo.astro';
+import { ruta } from '../lib/util.ts';
 const enlaces = [
-  ['Qué automatizamos', '/#automatizar'],
-  ['Servicios', '/#servicios'],
-  ['Nosotros', '/#nosotros'],
-  ['Preguntas', '/#preguntas'],
+  ['Qué automatizamos', ruta('/#automatizar')],
+  ['Servicios', ruta('/#servicios')],
+  ['Nosotros', ruta('/#nosotros')],
+  ['Preguntas', ruta('/#preguntas')],
 ];
 ---
 
 <header>
   <div class="contenido barra">
-    <a class="marca" href="/" aria-label="Quilacode, ir al inicio"><Logo /></a>
+    <a class="marca" href={ruta('/')} aria-label="Quilacode, ir al inicio"><Logo /></a>
     <nav class="ancha" aria-label="Principal">
       {enlaces.map(([t, h]) => <a href={h}>{t}</a>)}
     </nav>
-    <a class="boton" href="/#contacto">Escríbenos</a>
+    <a class="boton" href={ruta('/#contacto')}>Escríbenos</a>
     <details class="movil">
       <summary>Menú</summary>
       <nav aria-label="Menú">
         {enlaces.map(([t, h]) => <a href={h}>{t}</a>)}
-        <a href="/#contacto">Contacto</a>
+        <a href={ruta('/#contacto')}>Contacto</a>
       </nav>
     </details>
   </div>

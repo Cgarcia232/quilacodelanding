@@ -12,7 +12,7 @@ export const sitio = {
    * Clave de Web3Forms (web3forms.com) para que el formulario llegue directo a `email`.
    * Se pide gratis con ese mismo correo. Sin ella el formulario no envía: pide escribir a `email`.
    */
-  formulario: '',
+  formulario: 'd9815731-9d8c-4651-8d35-1e109833244f',
   /** Opcional. Solo números, con código de país: 56912345678. Con '' no se muestra. */
   whatsapp: '',
   titulo: 'Quilacode | Automatiza tu negocio: ventas, inventario y pagos',

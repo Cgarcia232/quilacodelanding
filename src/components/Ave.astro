@@ -1,0 +1,23 @@
+---
+// Ave que cruza el paisaje planeando. `ancho` es el ancho del dibujo en el que vuela.
+interface Props { y: number; t?: number; v?: number; d?: number; ancho?: number; color?: string }
+const { y, t = 1, v = 38, d = 0, ancho = 1440, color = '#2f5a5f' } = Astro.props;
+---
+
+<g class="vuelo" style={`--v:${v}s;--d:${d}s;--ancho:${ancho + 120}px`}>
+  <g transform={`translate(-60 ${y}) scale(${t})`}>
+    <path class="alas" d="M-22 -3C-14 -11 -6 -8 0 0C6 -8 14 -11 22 -3C14 -6 7 -3 0 4C-7 -3 -14 -6 -22 -3Z" fill={color}></path>
+  </g>
+</g>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .vuelo { animation: cruzar var(--v) var(--d) linear infinite; }
+    .alas { animation: aletear 3.2s ease-in-out infinite; }
+  }
+  @keyframes cruzar {
+    50% { transform: translate(calc(var(--ancho) / 2), -34px); }
+    to { transform: translate(var(--ancho), 0); }
+  }
+  @keyframes aletear { 0%, 55%, 100% { transform: scaleY(1); } 64%, 82% { transform: scaleY(-0.55); } 73%, 91% { transform: scaleY(1.15); } }
+</style>

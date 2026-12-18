@@ -1,0 +1,155 @@
+---
+// El equipo. Los textos están en datos.ts y las fotos en src/assets/equipo.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { equipo, nosotros } from '../datos.ts';
+import Araucaria from './Araucaria.astro';
+import Ave from './Ave.astro';
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/equipo/*.{jpg,jpeg,png,webp}', { eager: true });
+const foto = (id: string) => Object.entries(fotos).find(([r]) => r.split('/').pop()!.split('.')[0] === id)?.[1].default;
+const iniciales = (n: string) => n.split(' ').slice(0, 2).map((x) => x[0]).join('');
+const paisajes = [
+  { cielo: '#bfdbd7', sol: '#f7f7f5', lejos: '#6fa9a6', cerca: '#266b6b', suelo: '#1f3236', x: 305, letra: '#1f3236' },
+  { cielo: '#f0c98a', sol: '#fdf3dc', lejos: '#5f9c99', cerca: '#23434a', suelo: '#1f3236', x: 95, letra: '#1f3236' },
+];
+const [presentacion, ...resto] = nosotros.parrafos;
+const cumbre = 'M0 250 110 196 190 226 330 120 430 188 520 150 640 214 790 92 880 160 980 58 1110 176 1200 128 1310 190 1440 110';
+---
+
+<section id="nosotros" class="seccion" data-ambiente>
+  <svg class="fondo" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true" data-entra="fondo">
+    <path class="cerro" d={`${cumbre}V301H0Z`}></path>
+    <path class="linea" pathLength="1" d={cumbre}></path>
+  </svg>
+
+  <div class="contenido rejilla">
+    <div class="texto">
+      <h2 data-entra="sube">{nosotros.titulo}</h2>
+      {/* Las palabras se encienden a medida que se lee */}
+      <p class="presentacion">{presentacion.split(' ').map((p) => <><span>{p}</span>{' '}</>)}</p>
+      {resto.map((p) => <p data-entra="sube">{p}</p>)}
+    </div>
+    <ul>
+      {equipo.map((p, i) => {
+        const img = foto(p.id);
+        const c = paisajes[i % paisajes.length];
+        const sx = i % 2 ? 265 : 135;
+        return (
+          <li data-entra="retrato" style={`--i:${i}`}>
+            <div class="flota">
+              <div class="marco">
+                {img ? (
+                  <Image src={img} alt={`Retrato de ${p.nombre}`} width={760} height={950} fit="cover" position="top" class="retrato" />
+                ) : (
+                  <svg class="retrato" viewBox="0 0 400 500" aria-hidden="true">
+                    <rect width="400" height="500" fill={c.cielo} />
+                    <g class="sol">
+                      <circle cx={sx} cy="170" r="104" fill={c.sol} />
+                      <text x={sx} y="200" text-anchor="middle" fill={c.letra}>{iniciales(p.nombre)}</text>
+                    </g>
+                    <Ave y={i ? 70 : 96} t={0.8} v={i ? 17 : 21} d={i ? -9 : -4} ancho={400} color={c.cerca} />
+                    <path class="lejos" fill={c.lejos} d="M-30 366 0 350 70 290 130 330 220 240 290 310 340 270 400 320 430 340V500H-30Z" />
+                    <path class="cerca" fill={c.cerca} d="M-30 440 0 420 90 340 150 390 250 300 340 400 400 360 430 384V500H-30Z" />
+                    <Araucaria x={c.x} y={462} t={1.05} color={c.suelo} />
+                    <path fill={c.suelo} d="M0 462C120 438 260 476 400 452V500H0Z" />
+                  </svg>
+                )}
+              </div>
+            </div>
+            <div class="datos">
+              <h3>{p.nombre}</h3>
+              <p>{p.rol}</p>
+              {p.linkedin && <a href={p.linkedin} rel="noopener">LinkedIn</a>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { alCambiar, quieto } from '../lib/movimiento.ts';
+
+  const texto = document.querySelector<HTMLElement>('.presentacion')!;
+  const palabras = [...texto.children] as HTMLElement[];
+  let pendiente = 0;
+  // Empieza cuando el párrafo asoma y termina antes de llegar al centro de la pantalla
+  const leer = () => {
+    pendiente ||= requestAnimationFrame(() => {
+      pendiente = 0;
+      const r = texto.getBoundingClientRect();
+      const alto = innerHeight;
+      const avance = quieto() ? 1 : (alto * 0.92 - r.top) / (alto * 0.2 + r.height * 0.35);
+      palabras.forEach((p, i) => p.classList.toggle('tenue', i / palabras.length > avance));
+    });
+  };
+  addEventListener('scroll', leer, { passive: true });
+  addEventListener('resize', leer);
+  alCambiar(leer);
+  leer();
+
+  // Los retratos se inclinan hacia el puntero
+  document.querySelectorAll<HTMLElement>('#nosotros .marco').forEach((m) => {
+    m.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || quieto()) return;
+      const r = m.getBoundingClientRect();
+      m.style.setProperty('--x', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      m.style.setProperty('--y', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    m.addEventListener('pointerleave', () => ['--x', '--y'].forEach((v) => m.style.removeProperty(v)));
+  });
+</script>
+
+<style>
+  section { position: relative; overflow: hidden; background: var(--blanco); padding-bottom: calc(var(--aire) + 5rem); }
+  /* La cordillera de esta sección es el comienzo de la siguiente */
+  .fondo { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(8rem, 16vw, 17rem); max-width: none; }
+  .cerro { fill: var(--niebla); }
+  .linea { fill: none; stroke: var(--laguna); stroke-width: 3; stroke-linejoin: round; opacity: 0.5; }
+
+  .rejilla { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .presentacion { margin-top: 1.6rem; font: 400 clamp(1.35rem, 1.95vw, 1.8rem) / 1.42 var(--titulos); color: var(--bosque); }
+  .presentacion span { transition: color 0.35s; }
+  .presentacion .tenue { color: #b3c3c2; }
+  .presentacion ~ p { max-width: 33rem; margin-top: 1.5rem; font-size: 1.15rem; color: var(--tinta-suave); }
+
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+  .marco { perspective: 900px; }
+  .retrato { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.9rem; box-shadow: 0 30px 40px -30px #12282caa; transform: rotateY(calc(var(--x, 0) * 16deg)) rotateX(calc(var(--y, 0) * -16deg)); transition: transform 0.35s ease-out; }
+  /* Las capas del paisaje se separan al inclinarse */
+  .sol { transform: translate(calc(var(--x, 0) * -22px), calc(var(--y, 0) * -14px)); transition: transform 0.35s ease-out; }
+  .lejos { transform: translateX(calc(var(--x, 0) * 14px)); transition: transform 0.35s ease-out; }
+  .cerca { transform: translateX(calc(var(--x, 0) * 30px)); transition: transform 0.35s ease-out; }
+  text { font: 600 92px/1 var(--titulos); letter-spacing: -0.02em; }
+  .datos { margin-top: 1.2rem; }
+  h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+  li p { margin-top: 0.3rem; color: var(--petroleo); font-weight: 600; }
+  li a { display: inline-block; margin-top: 0.3rem; padding-block: 0.3rem; }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .fondo .cerro { transition: translate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .fondo.espera:not(.viva) .cerro { translate: 0 240px; }
+    .fondo.espera .linea { stroke-dasharray: 1; transition: stroke-dashoffset 2.6s 0.7s ease-in-out; }
+    .fondo.espera:not(.viva) .linea { stroke-dashoffset: 1; }
+
+    /* Cada retrato nace como una cumbre y se abre hasta llenar el cuadro */
+    .flota { animation: flotar 7s calc(var(--i) * -3.5s) ease-in-out infinite alternate; }
+    .espera:not(.viva) .marco { clip-path: polygon(0 100%, 10% 100%, 50% 100%, 90% 100%, 100% 100%); }
+    .viva .marco { animation: cumbre 1.5s calc(var(--i) * 0.25s) cubic-bezier(0.5, 0, 0.15, 1) backwards; }
+    .viva .sol { animation: salir 1.4s calc(0.5s + var(--i) * 0.25s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .datos { transition: opacity 0.6s calc(0.9s + var(--i) * 0.25s), translate 0.7s calc(0.9s + var(--i) * 0.25s) ease-out; }
+    .espera:not(.viva) .datos { opacity: 0; translate: 0 1rem; }
+  }
+  @keyframes flotar { from { translate: 0 -5px; } to { translate: 0 7px; } }
+  @keyframes cumbre {
+    from { clip-path: polygon(0 100%, 10% 100%, 50% 100%, 90% 100%, 100% 100%); }
+    50% { clip-path: polygon(0 100%, 8% 78%, 50% 12%, 92% 78%, 100% 100%); }
+    99% { clip-path: polygon(0 100%, 0 0, 50% 0, 100% 0, 100% 100%); }
+    to { clip-path: none; }
+  }
+  @keyframes salir { from { translate: 0 170px; } }
+
+  @media (min-width: 60.01rem) { li:nth-child(even) { margin-top: 4rem; } }
+  @media (max-width: 60rem) { .rejilla { grid-template-columns: minmax(0, 1fr); } ul { max-width: 38rem; } }
+</style>

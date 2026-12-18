@@ -1,0 +1,72 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contacto from '../../components/Contacto.astro';
+import Muestra from '../../components/Muestra.astro';
+import Migas from '../../components/Migas.astro';
+import { absoluta, serviciosOrdenados } from '../../lib/util.ts';
+
+export async function getStaticPaths() {
+  return (await serviciosOrdenados()).map((servicio) => ({ params: { slug: servicio.id }, props: { servicio } }));
+}
+interface Props { servicio: CollectionEntry<'servicios'> }
+const { servicio } = Astro.props;
+const { data, id } = servicio;
+const { Content } = await render(servicio);
+const otros = (await serviciosOrdenados()).filter((s) => s.id !== id);
+
+const datos = [
+  {
+    '@type': 'Service',
+    name: data.nombre,
+    description: data.descripcion,
+    url: absoluta(`/servicios/${id}/`),
+    areaServed: { '@type': 'Country', name: 'Chile' },
+    provider: { '@id': absoluta('/#negocio') },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta('/') },
+      { '@type': 'ListItem', position: 2, name: data.nombre, item: absoluta(`/servicios/${id}/`) },
+    ],
+  },
+];
+---
+
+<Base titulo={data.titulo} descripcion={data.descripcion} datos={datos}>
+  <header class="contenido">
+    <Migas pasos={[['Inicio', '/'], ['Servicios', '/#servicios']]} actual={data.nombre} />
+    <div class="portadilla">
+      <div>
+        <h1>{data.nombre}</h1>
+        <p>{data.resumen}</p>
+        <a class="boton" href="#contacto">Consulta tu caso</a>
+      </div>
+      <Muestra de={id} />
+    </div>
+  </header>
+  <div class="contenido cuerpo">
+    <article class="prosa"><Content /></article>
+    <aside>
+      <h2>Otros servicios</h2>
+      <ul>{otros.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombre}</a></li>)}</ul>
+    </aside>
+  </div>
+  <Contacto servicio={id} />
+</Base>
+
+<style>
+  header { padding-block: 2rem 4rem; }
+  .portadilla { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; margin-top: 2rem; }
+  .portadilla :global(.muestra) { min-height: 28rem; }
+  @media (max-width: 60rem) { .portadilla { grid-template-columns: minmax(0, 1fr); } }
+  h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); letter-spacing: -0.02em; }
+  .portadilla > div:first-child p { max-width: 38rem; margin-block: 1.25rem 2rem; font-size: 1.3rem; line-height: 1.5; color: var(--tinta-suave); }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 42rem) 16rem; justify-content: space-between; gap: 3rem; padding-bottom: var(--aire); }
+  .cuerpo::before { content: ''; grid-column: 1 / -1; height: 4px; background: var(--petroleo); }
+  aside h2 { font-size: 1.35rem; }
+  aside ul { margin-top: 0.75rem; padding: 0; list-style: none; }
+  aside li { padding-block: 0.35rem; }
+  @media (max-width: 60rem) { .cuerpo { grid-template-columns: minmax(0, 1fr); } }
+</style>

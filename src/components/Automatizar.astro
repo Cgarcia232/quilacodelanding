@@ -1,0 +1,101 @@
+---
+// Ventajas de automatizar y ejemplos con su antes y después. Los textos están en datos.ts.
+import { automatizable, ventajas } from '../datos.ts';
+import Icono from './Icono.astro';
+---
+
+<section id="automatizar" class="oscuro">
+  <div class="contenido rejilla">
+    <div>
+      <h2 data-entra="sube">{ventajas.titulo}</h2>
+      <p class="bajada">{ventajas.bajada}</p>
+      <dl>
+        {ventajas.lista.map(([que, porque], i) => <div data-entra="sube" style={`--i:${i}`}><dt>{que}</dt><dd>{porque}</dd></div>)}
+      </dl>
+    </div>
+
+    <div class="panel" data-entra="panel">
+      <h3>Qué puedes automatizar</h3>
+      <div class="opciones" role="group" aria-label="Elige un área de tu negocio">
+        {automatizable.map((a, i) => (
+          <button type="button" style={`--i:${i}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="comparacion"><Icono nombre={a.icono} />{a.nombre}</button>
+        ))}
+      </div>
+      <div id="comparacion" aria-live="polite">
+        {automatizable.map((a, i) => (
+          <div class="caso" hidden={i > 0}>
+            <div class="antes"><h4>Hoy, a mano</h4><p>{a.antes}</p></div>
+            <div class="ahora"><h4>Automatizado</h4><p>{a.ahora}</p></div>
+            <a href="#contacto" data-servicio="Automatización" data-mensaje={`Quiero automatizar esta área de mi negocio: ${a.nombre.toLowerCase()}.`}>Consultar por {a.nombre.toLowerCase()}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('#automatizar .opciones button')];
+  const casos = [...document.querySelectorAll<HTMLElement>('#automatizar .caso')];
+  botones.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      casos.forEach((c, k) => (c.hidden = k !== i));
+    }),
+  );
+</script>
+
+<style>
+  section { background: var(--bosque); color: var(--papel); padding-block: clamp(3.5rem, 6vw, 6rem) clamp(5rem, 9vw, 8rem); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3.5rem clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  h2 { max-width: 10em; }
+  .bajada { max-width: 32rem; margin-top: 1.4rem; font-size: 1.2rem; color: #d3dede; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; margin-top: 2.25rem; }
+  dt { font: 600 1.35rem/1.25 var(--titulos); color: var(--laguna-clara); }
+  dd { margin-top: 0.4rem; color: #d3dede; }
+
+  .panel { padding: clamp(1.25rem, 2.6vw, 2.25rem); border-radius: 0.9rem; background: var(--papel); color: var(--tinta); }
+  h3 { font-size: clamp(1.5rem, 2.2vw, 1.95rem); }
+  .opciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 1.4rem; }
+  button { display: grid; align-content: center; justify-items: center; gap: 0.55rem; padding: 1rem 0.35rem 0.85rem; border: 1.5px solid transparent; border-radius: 0.6rem; background: var(--niebla); color: #265053; font-weight: 600; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background 0.25s, color 0.25s, translate 0.25s; }
+  button:hover { border-color: var(--petroleo); }
+  button[aria-pressed='true'] { background: var(--petroleo); color: var(--blanco); }
+  .panel :focus-visible { outline-color: var(--petroleo); }
+
+  .caso { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.6rem; margin-top: 0.6rem; }
+  .caso[hidden] { display: none; }
+  .antes, .ahora { min-height: 10.5rem; padding: 1.25rem 1.35rem; border-radius: 0.6rem; }
+  .antes { border: 1.5px dashed #a3aeae; }
+  .ahora { background: var(--laguna); color: #14282b; }
+  h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .antes h4 { color: var(--tinta-suave); }
+  h4 + p { margin-top: 0.45rem; font-size: 1.125rem; line-height: 1.45; }
+  .caso a { grid-column: 1 / -1; justify-self: start; margin-top: 1.1rem; padding-block: 0.4rem; font-weight: 600; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    button:hover { translate: 0 -3px; }
+    button:active { translate: 0 0; }
+    /* El ícono elegido se vuelve a dibujar */
+    button[aria-pressed='true'] :global(path) { stroke-dasharray: 1; animation: dibujar 0.9s ease-out backwards; }
+    /* De lo manual a lo automático: lo nuevo barre la tarjeta */
+    .antes { animation: asentar 0.45s ease-out backwards; }
+    .ahora { animation: barrer 0.65s 0.25s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+    .ahora p { animation: asentar 0.45s 0.6s ease-out backwards; }
+    .panel.espera { transition: opacity 0.6s, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .panel.espera:not(.viva) { opacity: 0; translate: 0 4rem; }
+    .panel.viva button { animation: brotar 0.5s calc(0.25s + var(--i) * 0.06s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+  }
+  @keyframes dibujar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes asentar { from { opacity: 0; translate: 0 0.7rem; } }
+  @keyframes barrer { from { clip-path: inset(0 100% 0 0 round 0.6rem); } to { clip-path: inset(0 0 0 0 round 0.6rem); } }
+  @keyframes brotar { from { opacity: 0; scale: 0.7; } }
+  @media (max-width: 64rem) { .rejilla { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) {
+    .opciones { grid-template-columns: repeat(auto-fit, minmax(8.9rem, 1fr)); }
+    button { display: flex; align-items: center; justify-content: flex-start; padding: 0.75rem 0.8rem; text-align: left; }
+    .caso { grid-template-columns: 1fr; gap: 0.6rem; }
+    .antes, .ahora { min-height: 0; }
+    .ahora { min-height: 8.5rem; }
+    .caso a { margin-top: 0.4rem; }
+    dl { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+</style>

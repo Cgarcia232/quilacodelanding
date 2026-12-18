@@ -1,0 +1,22 @@
+---
+// Íconos de línea, con el mismo trazo redondeado del logo.
+interface Props { nombre: string }
+const dibujos: Record<string, string> = {
+  ventas: 'M5 9H27L25 20H9L6 5H3M11 26H11.01M23 26H23.01',
+  inventario: 'M4 10 16 4 28 10V22L16 28 4 22ZM4 10 16 16 28 10M16 16V28M10 7 22 13',
+  facturacion: 'M7 4H25V28L21 25 16 28 11 25 7 28ZM12 11H20M12 17H20',
+  pagos: 'M3 8H29V24H3ZM3 13.5H29M8 19H13',
+  atencion: 'M4 7H28V22H17L10 28V22H4ZM11.5 14.5H11.51M20.5 14.5H20.51',
+  procesos: 'M4 4H13V13H4ZM19 19H28V28H19ZM13 8.5H23.5V19M4 23.5H13M8.5 19V28',
+  agenda: 'M4 7H28V28H4ZM4 13.5H28M10 3V9M22 3V9M11 21 14.5 24 21 18',
+  reportes: 'M4 4V28H28M10 22V17M16 22V10M22 22V14',
+};
+const d = dibujos[Astro.props.nombre];
+if (!d) throw new Error(`Icono.astro no tiene el dibujo "${Astro.props.nombre}"`);
+---
+
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d={d} pathLength="1"></path></svg>
+
+<style>
+  svg { width: 1.75rem; height: 1.75rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>

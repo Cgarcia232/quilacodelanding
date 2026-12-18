@@ -1,0 +1,180 @@
+---
+import { sitio } from '../datos.ts';
+import { enlaceWhatsapp, serviciosOrdenados, telefonoLegible } from '../lib/util.ts';
+import Araucaria from './Araucaria.astro';
+import Ave from './Ave.astro';
+interface Props { servicio?: string }
+const { servicio } = Astro.props;
+const servicios = await serviciosOrdenados();
+---
+
+<section id="contacto" data-correo={sitio.email} data-whatsapp={sitio.whatsapp} data-formulario={sitio.formulario}>
+  <div class="contenido rejilla">
+    <div>
+      <h2 data-entra="sube">¿Tienes una duda? Escríbenos</h2>
+      <p class="bajada">
+        No necesitas tener el proyecto definido. Cuéntanos qué te complica y te respondemos qué haríamos nosotros, aunque
+        la solución sea más simple de lo que pensabas.
+      </p>
+      <p class="correo"><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>
+      <div class="vias">
+        <button class="boton claro copiar" type="button">Copiar el correo</button>
+        {sitio.whatsapp && <a href={enlaceWhatsapp('Hola, los encontré en su página y tengo una consulta.')}>WhatsApp {telefonoLegible(sitio.whatsapp)}</a>}
+      </div>
+    </div>
+
+    <form id="formulario" novalidate data-entra="sube">
+      <label>Tu nombre<input name="nombre" autocomplete="name" required /></label>
+      <label>Tu correo, para responderte<input name="correo" type="email" autocomplete="email" required /></label>
+      <input class="trampa" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>
+        Sobre qué quieres consultar
+        <select name="servicio">
+          {servicios.map((s) => <option selected={s.id === servicio}>{s.data.nombre}</option>)}
+          <option selected={!servicio}>Tengo una duda general</option>
+        </select>
+      </label>
+      <label>Tu consulta<textarea name="mensaje" rows="4" required></textarea></label>
+      <div class="envios">
+        <button class="boton" type="submit" value="correo">Enviar consulta</button>
+        {sitio.whatsapp && <button class="boton claro" type="submit" value="whatsapp">Enviar por WhatsApp</button>}
+      </div>
+      <p class="aviso" role="status">Tu consulta nos llega directo y te respondemos a tu correo.</p>
+    </form>
+  </div>
+  <svg class="cerros" data-entra="cerros" data-ambiente viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <Ave y={56} t={0.9} v={34} d={-6} color="#14565a" />
+    <Ave y={84} t={0.6} v={42} d={-11} color="#14565a" />
+    <path class="capa" style="--i:0" fill="#219590" d="M0 170 120 110 230 160 400 60 520 140 660 90 820 170 1000 70 1120 130 1290 40 1440 120V262H0Z"></path>
+    <path class="capa" style="--i:1" fill="#266b6b" d="M0 220 150 170 290 214 450 140 600 206 780 160 960 220 1130 136 1290 200 1440 150V262H0Z"></path>
+    <Araucaria x={210} y={236} t={0.85} color="#1f3236" />
+    <Araucaria x={286} y={238} t={0.55} color="#1f3236" />
+    <Araucaria x={1180} y={236} t={1} color="#1f3236" />
+    <Araucaria x={1262} y={234} t={0.65} color="#1f3236" />
+    <path fill="#1f3236" d="M0 244C240 214 480 232 760 242S1220 214 1440 238V262H0Z"></path>
+  </svg>
+</section>
+
+<script>
+  const seccion = document.querySelector<HTMLElement>('#contacto')!;
+  const correo = seccion.dataset.correo!;
+  const form = seccion.querySelector<HTMLFormElement>('form')!;
+  const aviso = form.querySelector<HTMLElement>('.aviso')!;
+  const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+  const clave = seccion.dataset.formulario;
+  const enviar = form.querySelector<HTMLButtonElement>('button[value="correo"]')!;
+  const errores: Record<string, string> = {
+    nombre: 'Escribe tu nombre para continuar.',
+    correo: 'Escribe un correo válido para poder responderte.',
+    mensaje: 'Escribe tu consulta para continuar.',
+  };
+  let enviando = false;
+
+  // La consulta llega directo a sitio.email por Web3Forms, sin salir de la página
+  async function enviarDirecto(nombre: string) {
+    if (!clave) {
+      console.error('Falta la clave de Web3Forms en sitio.formulario (src/datos.ts).');
+      aviso.textContent = `El formulario aún no está listo. Mientras tanto, escríbenos a ${correo}.`;
+      return;
+    }
+    enviando = true;
+    enviar.disabled = true;
+    aviso.textContent = 'Enviando tu consulta…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: clave,
+          subject: `Consulta de ${nombre} desde quilacode.cl`,
+          from_name: 'Formulario de quilacode.cl',
+          name: nombre,
+          email: campo('correo').value.trim(),
+          servicio: campo('servicio').value,
+          message: campo('mensaje').value.trim(),
+          botcheck: campo('botcheck').checked,
+        }),
+      });
+      if (!(await r.json()).success) throw new Error();
+      form.reset();
+      aviso.textContent = `¡Gracias, ${nombre}! Recibimos tu consulta y te responderemos a tu correo.`;
+    } catch {
+      aviso.textContent = `No pudimos enviar tu consulta. Inténtalo de nuevo o escríbenos a ${correo}.`;
+    } finally {
+      enviando = false;
+      enviar.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (enviando) return;
+    const nombres = ['nombre', 'correo', 'mensaje'];
+    const vacios = nombres.filter((n) => !campo(n).value.trim() || (n === 'correo' && !campo(n).checkValidity()));
+    for (const n of nombres)
+      vacios.includes(n) ? campo(n).setAttribute('aria-invalid', 'true') : campo(n).removeAttribute('aria-invalid');
+    if (vacios.length) {
+      aviso.textContent = errores[vacios[0]];
+      campo(vacios[0]).focus();
+      return;
+    }
+    const nombre = campo('nombre').value.trim();
+    const texto = `Hola, soy ${nombre}.\n\nConsulta sobre: ${campo('servicio').value}.\n\n${campo('mensaje').value.trim()}`;
+    if ((e.submitter as HTMLButtonElement | null)?.value === 'whatsapp') {
+      window.open(`https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      aviso.textContent = `Abrimos WhatsApp con el mensaje escrito. Si no se abrió, escríbenos a ${correo}.`;
+    } else {
+      enviarDirecto(nombre);
+    }
+  });
+
+  const copiar = seccion.querySelector<HTMLButtonElement>('.copiar')!;
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(correo);
+      copiar.textContent = 'Correo copiado';
+    } catch {
+      getSelection()?.selectAllChildren(seccion.querySelector('.correo a')!);
+      copiar.textContent = 'Correo seleccionado, ahora cópialo';
+    }
+  });
+
+  let sugerido = '';
+  // "Pregúntanos por esto" deja elegido el servicio en el formulario
+  document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
+    a.addEventListener('click', () => {
+      campo('servicio').value = a.dataset.servicio!;
+      // Solo propone un texto si la persona todavía no escribió el suyo
+      const m = campo('mensaje');
+      if (a.dataset.mensaje && (!m.value.trim() || m.value === sugerido)) m.value = sugerido = a.dataset.mensaje;
+    }),
+  );
+</script>
+
+<style>
+  section { background: var(--laguna); padding-top: var(--aire); color: #1a2a2d; }
+  .rejilla { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  h2 { font-size: clamp(2.5rem, 1.4rem + 3.8vw, 5rem); line-height: 1.02; }
+  .bajada { max-width: 31rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
+  .correo { margin-top: 2rem; font: 600 clamp(1.8rem, 3.1vw, 2.9rem) / 1.1 var(--titulos); letter-spacing: -0.02em; }
+  .correo a { text-decoration-thickness: 2px; }
+  .vias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.4rem; font-weight: 600; }
+  form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: 0.9rem; background: var(--papel); box-shadow: 0 30px 50px -30px #0b2a2acc; }
+  label { display: grid; gap: 0.4rem; font-weight: 600; }
+  input, select, textarea { width: 100%; min-height: 3.1rem; padding: 0.65rem 0.85rem; border: 1.5px solid #7d8789; border-radius: 0.4rem; background: var(--blanco); font-weight: 400; }
+  textarea { resize: vertical; }
+  [aria-invalid] { border-color: #a3261b; }
+  .envios { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .envios .boton { flex: 1 1 auto; }
+  .aviso { font-size: 0.95rem; color: var(--tinta-suave); }
+  /* Casilla invisible: solo la marcan los robots que llenan formularios */
+  .trampa { position: absolute; left: -9999px; }
+  .boton:disabled { opacity: 0.6; cursor: progress; }
+  .cerros { width: 100%; height: clamp(9rem, 18vw, 20rem); margin-top: clamp(-5rem, -4vw, -1rem); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .capa { transition: translate 1.3s calc(var(--i) * 0.15s) cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .cerros.espera:not(.viva) .capa { translate: 0 200px; }
+  }
+  @media (max-width: 56rem) { .rejilla { grid-template-columns: minmax(0, 1fr); } .cerros { margin-top: 1rem; } }
+</style>

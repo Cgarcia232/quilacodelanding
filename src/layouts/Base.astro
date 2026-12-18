@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/ibm-plex-sans/wght.css';
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import plex from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { equipo, sitio } from '../datos.ts';
+import { absoluta } from '../lib/util.ts';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexar?: boolean;
+  /** Color de la barra superior */
+  fondoBarra?: string;
+  /** Datos estructurados propios de la página */
+  datos?: object[];
+}
+const { titulo, descripcion, indexar = true, fondoBarra, datos = [] } = Astro.props;
+
+const canonica = absoluta(Astro.url.pathname);
+const imagen = absoluta('/og.png');
+const redes = Object.values(sitio.redes).filter(Boolean);
+
+const negocio = {
+  '@type': 'ProfessionalService',
+  '@id': absoluta('/#negocio'),
+  name: sitio.nombre,
+  slogan: sitio.lema,
+  description: sitio.descripcion,
+  url: absoluta('/'),
+  logo: absoluta('/logo.png'),
+  image: imagen,
+  address: { '@type': 'PostalAddress', addressLocality: sitio.localidad, addressRegion: sitio.region, addressCountry: 'CL' },
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  ...(sitio.whatsapp && { telephone: `+${sitio.whatsapp}` }),
+  email: sitio.email,
+  ...(redes.length && { sameAs: redes }),
+  knowsAbout: ['Automatización de procesos', 'Integración de sistemas', 'Atención automatizada', 'Pasarelas de pago', 'Desarrollo web'],
+  ...(equipo.length && {
+    founder: equipo.map((p) => ({ '@type': 'Person', name: p.nombre, jobTitle: p.rol, ...(p.linkedin && { sameAs: [p.linkedin] }) })),
+  }),
+};
+const web = {
+  '@type': 'WebSite',
+  '@id': absoluta('/#sitio'),
+  name: sitio.nombre,
+  url: absoluta('/'),
+  inLanguage: 'es-CL',
+  publisher: { '@id': absoluta('/#negocio') },
+};
+const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [negocio, web, ...datos] }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    {sitio.verificacionGoogle && <meta name="google-site-verification" content={sitio.verificacionGoogle} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Quilacode, startup tecnológica" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#dcebe8" />
+    <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />
+    {sitio.analiticaCloudflare && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: sitio.analiticaCloudflare })} />}
+    <script is:inline type="application/ld+json" set:html={grafo} />
+  </head>
+  <body style={fondoBarra && `--fondo-barra: ${fondoBarra}`}>
+    <a class="saltar" href="#principal">Ir al contenido</a>
+    <Cabecera />
+    <main id="principal"><slot /></main>
+    <Pie />
+    <script>
+      import { iniciar } from '../lib/movimiento.ts';
+      iniciar();
+    </script>
+  </body>
+</html>

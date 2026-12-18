@@ -1,0 +1,102 @@
+:root {
+  /* Colores tomados del logo */
+  --papel: #f4f4f2;
+  --niebla: #dcebe8;
+  --blanco: #ffffff;
+  --tinta: #2b2c30;
+  --tinta-suave: #52595c;
+  --bosque: #1f3236;
+  --petroleo: #266b6b;
+  --laguna: #1faaa1;
+  --laguna-clara: #8ed6cf;
+  --linea: #d3d8d6;
+  --linea-oscura: #3d5357;
+
+  --titulos: 'Fraunces Variable', Georgia, serif;
+  --texto: 'IBM Plex Sans Variable', system-ui, sans-serif;
+
+  --margen: clamp(1.25rem, 5vw, 4.5rem);
+  --ancho: 80rem;
+  --aire: clamp(4.5rem, 9vw, 8rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 1.4rem + 2.9vw, 4rem); line-height: 1.07; }
+p { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 3px; border-radius: 2px; }
+.oscuro :focus-visible { outline-color: var(--laguna-clara); }
+::selection { background: var(--laguna); color: var(--tinta); }
+
+.contenido { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
+.seccion { padding-block: var(--aire); }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.35rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--petroleo);
+  color: var(--blanco);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.2s, scale 0.2s, background 0.2s, color 0.2s;
+}
+.boton:hover { translate: 0 -2px; }
+.boton:active { translate: 0 0; scale: 0.97; }
+.boton:hover { background: #1d5555; }
+.boton.claro { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.boton.claro:hover { background: var(--tinta); color: var(--papel); }
+
+.saltar { position: absolute; left: -999px; z-index: 20; padding: 0.75rem 1rem; background: var(--tinta); color: var(--papel); }
+.saltar:focus { left: 1rem; top: 1rem; }
+
+/* Texto largo: páginas de servicios */
+.prosa { max-width: 42rem; font-size: 1.125rem; line-height: 1.7; }
+.prosa > * + * { margin-top: 1.15rem; }
+.prosa h2 { font-size: 1.75rem; margin-top: 2.75rem; }
+.prosa ul, .prosa ol { padding-left: 1.3rem; }
+.prosa li + li { margin-top: 0.5rem; }
+.prosa li::marker { color: var(--petroleo); font-weight: 600; }
+
+.migas { font-size: 0.95rem; color: var(--tinta-suave); }
+.migas ol { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; padding: 0; list-style: none; }
+.migas li + li::before { content: '/'; margin-right: 0.6rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Movimiento: la lógica está en src/lib/movimiento.ts */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .espera[data-entra='sube'] { transition: opacity 0.7s calc(var(--i, 0) * 0.1s), translate 0.9s calc(var(--i, 0) * 0.1s) cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .espera[data-entra='sube']:not(.viva) { opacity: 0; translate: 0 2.2rem; }
+}
+.fuera, .fuera * { animation-play-state: paused !important; }
+.quieto *, .quieto *::before, .quieto *::after { animation: none !important; transition: none !important; }
+
+/* Las respuestas se despliegan en los navegadores que lo permiten */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    #preguntas details { interpolate-size: allow-keywords; }
+    #preguntas details::details-content { block-size: 0; overflow: clip; transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete; }
+    #preguntas details[open]::details-content { block-size: auto; }
+  }
+}

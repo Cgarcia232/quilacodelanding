@@ -1,0 +1,192 @@
+---
+// Ilustraciones de cada servicio, hechas con HTML y CSS. Son ejemplos inventados.
+interface Props { de: string }
+const { de } = Astro.props;
+---
+
+<div class:list={['muestra', de]} aria-hidden="true" data-escena data-ambiente>
+  {de === 'pagos-en-linea' && (
+    <>
+      <div class="caja pago">
+        <p class="chico">Total a pagar</p>
+        <p class="total">$24.990</p>
+        <ul>
+          <li class="elegida"><i />Tarjeta de débito</li>
+          <li><i />Tarjeta de crédito</li>
+          <li><i />Transferencia</li>
+        </ul>
+        <p class="pagar">Pagar</p>
+      </div>
+      <div class="caja recibo">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" /><path pathLength="1" d="M14 25 21 32 35 17" /></svg>
+        <p class="titulo">Pago aprobado</p>
+        <p class="chico">Pedido 1048</p>
+        <hr />
+        <p class="fila"><span>Miel de ulmo</span><span>$9.990</span></p>
+        <p class="fila"><span>Mermelada</span><span>$15.000</span></p>
+      </div>
+    </>
+  )}
+  {de === 'integraciones' && (
+    <div class="red">
+      <svg viewBox="0 0 480 340">
+        <path d="M110 70C190 70 170 170 240 170S290 70 370 70M110 270C190 270 170 170 240 170S290 270 370 270" />
+        {['M110 70C190 70 170 170 240 170', 'M370 270C290 270 310 170 240 170', 'M370 70C290 70 310 170 240 170', 'M110 270C190 270 170 170 240 170'].map((d, i) => <path class="pulso" style={`--i:${i}`} pathLength="1" d={d} />)}
+        {[[179, 120], [301, 120], [179, 220], [301, 220]].map(([x, y]) => <circle cx={x} cy={y} r="6" />)}
+      </svg>
+      <span style="left:23%;top:20.6%;--i:0">Página web</span>
+      <span style="left:77%;top:20.6%;--i:1">Inventario</span>
+      <span style="left:23%;top:79.4%;--i:2">Facturación</span>
+      <span style="left:77%;top:79.4%;--i:3">Planilla</span>
+      <svg class="centro" viewBox="562 200 476 476"><circle cx="800" cy="438" r="238" /><g><path d="M607 575.25 713.25 385.25 742.25 432 816 300.25 938.25 514" /><path d="M816.25 333.75 707.25 515.25H832.5Q847 515.25 854 502.5L919 385.25 993 514" /></g></svg>
+    </div>
+  )}
+  {de === 'automatizacion' && (
+    <div class="charla">
+      <p class="dia">Martes, 9:00. Enviado solo.</p>
+      <p class="globo">Hola, Valentina. Te recordamos tu hora de mañana a las 10:30. ¿Nos confirmas?</p>
+      <p class="globo suyo"><span>Sí, ahí estaré. Gracias</span><b><i /><i /><i /></b></p>
+      <p class="globo listo">Hora confirmada en la agenda</p>
+    </div>
+  )}
+  {de === 'paginas-web' && (
+    <>
+      <div class="ventana">
+        <div class="borde"><i /><i /><i /></div>
+        <div class="sitio">
+          <div>
+            <p class="marca">Miel de cordillera</p>
+            <p class="lema">Del colmenar a tu mesa</p>
+            <p class="ver">Ver productos</p>
+          </div>
+          <svg viewBox="0 0 160 190">
+            <path fill="#8ed6cf" d="M0 190V130L50 70 78 102 112 50 160 112V190Z" />
+            <g class="frasco">
+            <rect x="42" y="78" width="76" height="92" rx="14" fill="#e6a42e" />
+            <rect x="42" y="104" width="76" height="42" fill="#fff6e0" />
+            <rect x="36" y="62" width="88" height="20" rx="5" fill="#2b2c30" />
+            <path d="M80 112 92 119V132L80 139 68 132V119Z" fill="none" stroke="#2b2c30" stroke-width="3.5" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="busqueda">
+        <p class="campo"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>miel cerca de mí</span></p>
+        <p class="titulo">Miel de cordillera</p>
+        <p class="chico">Compra en línea, con despacho</p>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .muestra { position: relative; display: grid; place-items: center; min-height: 24rem; padding: 2rem; overflow: hidden; border-radius: 0.9rem; font-size: 1rem; line-height: 1.4; color: var(--tinta); }
+  p, ul { margin: 0; padding: 0; list-style: none; }
+  .chico { font-size: 0.92rem; color: var(--tinta-suave); }
+  .titulo { font-weight: 600; font-size: 1.15rem; }
+  .caja, .busqueda, .ventana { background: var(--blanco); border-radius: 0.8rem; box-shadow: 0 24px 40px -22px #0b2a2ab3; }
+
+  .pagos-en-linea { background: var(--laguna); grid-template-columns: auto auto; justify-content: center; }
+  .pago { width: 17rem; padding: 1.6rem; transform: translate(1.1rem, 0); }
+  .total { font: 600 2.6rem/1.15 var(--titulos); }
+  .pago li { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.6rem; padding: 0.65rem 0.8rem; border: 1.5px solid var(--linea); border-radius: 0.5rem; }
+  .pago li i { width: 1.05rem; height: 1.05rem; border: 2px solid #9aa5a5; border-radius: 50%; }
+  .pago .elegida { border-color: var(--petroleo); font-weight: 600; }
+  .pago .elegida i { border: 0.33rem solid var(--petroleo); }
+  .pagar { margin-top: 1rem; padding: 0.75rem; border-radius: 0.5rem; background: var(--petroleo); color: #fff; font-weight: 600; text-align: center; }
+  .recibo { z-index: 1; width: 14.5rem; padding: 1.5rem 1.4rem 1.6rem; transform: translate(-1.1rem, 3.4rem) rotate(3deg); text-align: center; }
+  .recibo svg { width: 3.4rem; margin: 0 auto 0.7rem; fill: var(--laguna); }
+  .recibo path { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  hr { margin: 1rem 0 0.6rem; border: 0; border-top: 2px dashed var(--linea); }
+  .fila { display: flex; justify-content: space-between; padding-block: 0.15rem; font-size: 0.95rem; }
+
+  .integraciones { background: var(--bosque); padding: 1rem; }
+  .red { position: relative; width: 100%; max-width: 28rem; aspect-ratio: 480 / 340; }
+  .red > svg:first-child { width: 100%; fill: none; stroke: #4d8f8d; stroke-width: 4; }
+  .red circle { fill: var(--laguna-clara); stroke: none; }
+  .red span { position: absolute; transform: translate(-50%, -50%); padding: 0.65rem 1.05rem; border-radius: 0.6rem; background: var(--papel); font-weight: 600; white-space: nowrap; }
+  .red .centro { position: absolute; left: 50%; top: 50%; width: 23%; transform: translate(-50%, -50%); }
+  .red .centro circle { fill: var(--laguna); }
+  .red .pulso { display: none; }
+  .centro g { fill: none; stroke: var(--bosque); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; transform-origin: 800px 438px; transform: scale(0.82); }
+
+  .automatizacion { background: #f0c98a; }
+  .charla { display: grid; gap: 0.8rem; width: 100%; max-width: 24rem; }
+  .dia { justify-self: center; color: #5b4216; font-weight: 600; font-size: 0.95rem; }
+  .globo { justify-self: end; max-width: 88%; padding: 0.85rem 1.1rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: var(--petroleo); color: #fff; font-size: 1.06rem; }
+  .suyo { justify-self: start; border-radius: 1.1rem 1.1rem 1.1rem 0.25rem; background: var(--blanco); color: var(--tinta); }
+  .suyo { position: relative; }
+  .suyo b { display: none; }
+  .listo { justify-self: center; margin-top: 0.5rem; border-radius: 0.6rem; background: var(--bosque); font-weight: 600; font-size: 1rem; }
+
+  .paginas-web { background: #a9d3ce; }
+  .ventana { width: 86%; max-width: 33rem; overflow: hidden; transform: translate(-1rem, -1.6rem); }
+  .borde { display: flex; gap: 0.4rem; padding: 0.7rem 0.9rem; background: #e4e9e8; }
+  .borde i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #a8b4b4; }
+  .sitio { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; background: #fdf3dc; }
+  .sitio > div { align-self: center; padding: 1.75rem 0 1.75rem 1.75rem; }
+  .sitio > svg { width: 100%; }
+  .marca { font-weight: 600; color: #7a5410; }
+  .lema { margin-top: 0.4rem; font: 600 clamp(1.5rem, 2.3vw, 2.1rem) / 1.1 var(--titulos); }
+  .ver { display: inline-block; margin-top: 1rem; padding: 0.55rem 0.95rem; border-radius: 0.45rem; background: var(--tinta); color: #fff; font-weight: 600; font-size: 0.95rem; }
+  .busqueda { position: absolute; right: 6%; bottom: 7%; width: 17rem; padding: 1rem 1.15rem 1.15rem; }
+  .campo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; padding: 0.5rem 0.85rem; border: 1.5px solid var(--linea); border-radius: 2rem; }
+  .campo svg { width: 1.1rem; fill: none; stroke: var(--petroleo); stroke-width: 2.5; stroke-linecap: round; }
+  .busqueda .titulo { color: var(--petroleo); }
+
+  /* Cada ilustración cuenta su historia al entrar en pantalla */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .espera:not(.viva) :is(.pago, .recibo, .red span, .centro, .dia, .globo, .ventana, .busqueda) { opacity: 0; }
+
+    .viva .pago { animation: llegar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .viva .pagar { animation: apretar 0.45s 1.2s ease-in-out; }
+    .viva .recibo { animation: imprimir 0.75s 1.6s cubic-bezier(0.3, 1.35, 0.5, 1) backwards; }
+    .viva .recibo circle { transform-origin: 24px 24px; animation: brotar 0.45s 2s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+    .viva .recibo path { stroke-dasharray: 1; animation: trazar 0.4s 2.35s ease-out backwards; }
+
+    .viva .red span { animation: brotar 0.5s calc(var(--i) * 0.13s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+    .viva .centro { animation: brotar 0.6s 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards, latir 2.4s 1.6s ease-in-out infinite; }
+    .viva .red .pulso { display: block; stroke: #d9fbf6; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.07 2; animation: correr 1.9s calc(1s + var(--i) * 0.45s) ease-in-out infinite backwards; }
+
+    .viva .dia { animation: llegar 0.5s 0.1s ease-out backwards; }
+    .viva .globo { animation: llegar 0.5s 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+    .viva .suyo { animation-delay: 1.5s; }
+    .viva .suyo span { animation: aparecer 0.25s 2.9s backwards; }
+    .viva .suyo b { position: absolute; left: 1.1rem; top: 50%; display: flex; gap: 0.35rem; translate: 0 -50%; opacity: 0; animation: escribir 1.4s 1.5s backwards; }
+    .suyo i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #8a9596; animation: saltar 0.7s ease-in-out infinite alternate; }
+    .suyo i:nth-child(2) { animation-delay: 0.2s; }
+    .suyo i:nth-child(3) { animation-delay: 0.4s; }
+    .viva .listo { animation-delay: 3.4s; }
+
+    .viva .ventana { animation: llegar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .viva .frasco { transform-origin: 80px 170px; animation: caer 0.8s 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+    .viva .busqueda { animation: llegar 0.6s 1.1s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+    .viva .campo span { animation: teclear 1.1s 1.7s steps(16) backwards; }
+    .viva .busqueda :is(.titulo, .chico) { animation: llegar 0.45s 2.9s ease-out backwards; }
+    .viva .busqueda .chico { animation-delay: 3.05s; }
+  }
+  @keyframes llegar { from { opacity: 0; translate: 0 2.5rem; } }
+  @keyframes aparecer { from { opacity: 0; } }
+  @keyframes brotar { from { opacity: 0; scale: 0.4; } }
+  @keyframes apretar { 50% { scale: 0.93; background: var(--bosque); } }
+  @keyframes imprimir { from { opacity: 0; translate: 0 7rem; rotate: -10deg; } }
+  @keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes latir { 50% { scale: 1.07; } }
+  @keyframes correr { from { stroke-dashoffset: 0.08; } 85%, 100% { stroke-dashoffset: -1.02; } }
+  @keyframes escribir { 0%, 100% { opacity: 0; } 15%, 90% { opacity: 1; } }
+  @keyframes saltar { to { translate: 0 -0.3rem; } }
+  @keyframes caer { from { opacity: 0; translate: 0 -60px; rotate: -8deg; } }
+  @keyframes teclear { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  @media (max-width: 40rem) {
+    .muestra { min-height: 20rem; padding: 1.5rem 1rem; font-size: 0.92rem; }
+    .pago { width: 13rem; padding: 1.1rem; transform: translate(1.6rem, -1rem); }
+    .total { font-size: 2rem; }
+    .recibo { width: 11rem; padding: 1.1rem; transform: translate(-1.6rem, 3.6rem) rotate(3deg); }
+    .pagos-en-linea { min-height: 25rem; }
+    .red span { padding: 0.5rem 0.7rem; }
+    .ventana { width: 96%; transform: translate(0, -2.6rem); }
+    .sitio > div { padding: 1.1rem 0 1.1rem 1.1rem; }
+    .busqueda { width: 14.5rem; bottom: 5%; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { sitio } from '../datos.ts';
+import { enlaceWhatsapp, serviciosOrdenados } from '../lib/util.ts';
+const servicios = await serviciosOrdenados();
+const redes = Object.entries(sitio.redes).filter(([, u]) => u);
+const nombreRed: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', github: 'GitHub' };
+---
+
+<footer class="oscuro">
+  <div class="contenido rejilla">
+    <Logo variante="completo" claro class="logo" />
+    <div>
+      <h2>Servicios</h2>
+      <ul>{servicios.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Quilacode</h2>
+      <ul>
+        <li><a href="/#automatizar">Qué automatizamos</a></li>
+        <li><a href="/#nosotros">Nosotros</a></li>
+        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+        {redes.map(([k, u]) => <li><a href={u} rel="me noopener">{nombreRed[k]}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+        {sitio.whatsapp && <li><a href={enlaceWhatsapp('Hola, los encontré en su página.')}>WhatsApp</a></li>}
+        <li>{sitio.localidad}, {sitio.region}</li>
+      </ul>
+    </div>
+  </div>
+  <p class="contenido legal">© {new Date().getFullYear()} {sitio.nombre}<button type="button" data-pausa hidden>Pausar movimiento</button></p>
+</footer>
+
+<style>
+  footer { background: var(--bosque); color: var(--papel); padding-block: 4.5rem 2rem; }
+  .rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 3rem 2.5rem; }
+  .rejilla :global(.logo) { width: 12rem; height: auto; }
+  h2 { font: 600 1.0625rem/1.4 var(--texto); letter-spacing: 0; color: var(--laguna-clara); }
+  ul { margin-top: 0.6rem; padding: 0; list-style: none; }
+  li { padding-block: 0.3rem; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .legal button { padding: 0.4rem 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3.5rem; font-size: 0.95rem; color: #b8c6c6; }
+  @media (max-width: 60rem) { .rejilla { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 34rem) { .rejilla { grid-template-columns: 1fr; } footer { padding-bottom: 5rem; } }
+</style>

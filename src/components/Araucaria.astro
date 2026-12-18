@@ -1,0 +1,48 @@
+---
+// Araucaria para los paisajes. Se mece con el viento, cada una a su ritmo.
+interface Props { x: number; y: number; t?: number; color: string }
+const { x, y, t = 1, color } = Astro.props;
+const ritmo = `--d:${-((x * 7) % 50) / 10}s;--v:${(4.4 + ((x * 3) % 20) / 10).toFixed(1)}s`;
+---
+
+<!--
+  Silueta de araucaria adulta: tronco largo y desnudo, y arriba una copa plana
+  de paraguas, hecha de pisos de ramas gruesas que se curvan hacia arriba en la
+  punta, como un candelabro.
+-->
+<g transform={`translate(${x} ${y}) scale(${t})`} fill={color} stroke={color} stroke-linecap="round">
+  <g class="arbol" style={ritmo}>
+    <path stroke="none" d="M-3.2 2L-1.5 -109H1.5L3.2 2Z"></path>
+    <path fill="none" stroke-width="1.4" d="M-1 -58L-6 -61M1 -67L6 -70"></path>
+    <g class="copa">
+      <g fill="none">
+        <path stroke-width="6" d="M0 -80C12 -78 28 -78 38 -86M0 -81C-12 -79 -27 -79 -36 -87"></path>
+        <path stroke-width="5.6" d="M0 -88C11 -87 25 -87 33 -94M0 -89C-11 -88 -24 -88 -31 -95"></path>
+        <path stroke-width="5.2" d="M0 -96C9 -96 20 -96 27 -101M0 -96C-9 -96 -19 -96 -26 -102"></path>
+        <path stroke-width="4.6" d="M0 -103C7 -103 14 -103 19 -107M0 -103C-7 -103 -13 -103 -18 -108"></path>
+        <path stroke-width="4" d="M0 -109C4 -109 8 -110 11 -113M0 -109C-4 -109 -7 -110 -10 -113"></path>
+      </g>
+      <g stroke="none">
+        <ellipse cx="39" cy="-89" rx="3.4" ry="4.6"></ellipse>
+        <ellipse cx="-37" cy="-90" rx="3.4" ry="4.6"></ellipse>
+        <ellipse cx="34" cy="-97" rx="3.1" ry="4.2"></ellipse>
+        <ellipse cx="-32" cy="-98" rx="3.1" ry="4.2"></ellipse>
+        <ellipse cx="28" cy="-104" rx="2.8" ry="3.8"></ellipse>
+        <ellipse cx="-27" cy="-105" rx="2.8" ry="3.8"></ellipse>
+        <ellipse cx="20" cy="-110" rx="2.5" ry="3.4"></ellipse>
+        <ellipse cx="-19" cy="-111" rx="2.5" ry="3.4"></ellipse>
+        <ellipse cx="11.5" cy="-115" rx="2.3" ry="3"></ellipse>
+        <ellipse cx="-10.5" cy="-115" rx="2.3" ry="3"></ellipse>
+        <ellipse cx="0" cy="-114" rx="4" ry="5"></ellipse>
+      </g>
+    </g>
+  </g>
+</g>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .arbol { transform-origin: 0 0; animation: mecer var(--v) var(--d) ease-in-out infinite alternate; }
+    .copa { transform-origin: 0 -80px; animation: mecer calc(var(--v) * 0.6) var(--d) ease-in-out infinite alternate; }
+  }
+  @keyframes mecer { from { rotate: -2.2deg; } to { rotate: 2.6deg; } }
+</style>

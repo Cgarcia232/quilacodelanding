@@ -1,0 +1,28 @@
+---
+import { trabajos } from '../datos.ts';
+---
+
+{trabajos.length > 0 && (
+  <section id="trabajos" class="seccion">
+    <div class="contenido">
+      <h2>Lo que hemos resuelto</h2>
+      <ul>
+        {trabajos.map((t) => (
+          <li>
+            <h3>{t.enlace ? <a href={t.enlace} rel="noopener">{t.cliente}</a> : t.cliente}</h3>
+            <p>{t.problema}</p>
+            <p class="resultado">{t.resultado}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  ul { margin-top: 3rem; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 0.75rem 2.5rem; padding-block: 2rem; border-top: 1px solid var(--linea); }
+  h3 { font-size: 1.5rem; }
+  .resultado { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+  @media (max-width: 56rem) { li { grid-template-columns: 1fr; } }
+</style>

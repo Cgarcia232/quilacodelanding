@@ -1,0 +1,47 @@
+---
+import { serviciosOrdenados } from '../lib/util.ts';
+import Muestra from './Muestra.astro';
+const servicios = await serviciosOrdenados();
+---
+
+<section id="servicios" class="seccion">
+  <div class="contenido">
+    <h2 data-entra="sube">Qué podemos hacer por tu negocio</h2>
+    <div class="lista">
+      {servicios.map(({ id, data }) => (
+        <article>
+          <Muestra de={id} />
+          <div class="texto" data-entra="sube">
+            <p class="pregunta">{data.pregunta}</p>
+            <h3><a href={`/servicios/${id}/`}>{data.nombre}</a></h3>
+            <p>{data.resumen}</p>
+            <a class="consulta" href="#contacto" data-servicio={data.nombre}>Pregúntanos por esto</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 { max-width: 13em; font-size: clamp(2.2rem, 1.4rem + 2.9vw, 4rem); line-height: 1.07; }
+  /* Primero y último a lo ancho, los del medio en pareja */
+  .lista { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  article { display: grid; align-content: start; gap: 1.75rem; }
+  article:nth-child(3n + 1) { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; gap: 1.75rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  article:nth-child(3n + 1) :global(.muestra) { min-height: 30rem; }
+  article:nth-child(2) :global(.muestra), article:nth-child(3) :global(.muestra) { min-height: 30rem; }
+  article:nth-child(4) { grid-template-columns: 5fr 7fr; }
+  article:nth-child(4) .texto { order: -1; }
+  .pregunta { font-weight: 600; color: var(--petroleo); font-size: 1.1rem; }
+  h3 { margin-top: 0.4rem; font-size: clamp(1.9rem, 3vw, 2.75rem); }
+  h3 a { text-decoration-color: transparent; text-decoration-thickness: 2px; }
+  h3 a:hover { text-decoration-color: var(--laguna); }
+  h3 + p { max-width: 32rem; margin-top: 0.8rem; font-size: 1.17rem; }
+  .consulta { display: inline-block; margin-top: 1rem; padding-block: 0.4rem; font-weight: 600; }
+  @media (max-width: 60rem) {
+    .lista, article:nth-child(n) { grid-template-columns: minmax(0, 1fr); }
+    article:nth-child(4) .texto { order: 0; }
+    article:nth-child(3n + 1) :global(.muestra), article:nth-child(n) :global(.muestra) { min-height: 25rem; }
+  }
+</style>

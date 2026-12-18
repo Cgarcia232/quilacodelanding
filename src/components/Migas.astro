@@ -1,0 +1,11 @@
+---
+interface Props { pasos: [texto: string, ruta: string][]; actual: string }
+const { pasos, actual } = Astro.props;
+---
+
+<nav class="migas" aria-label="Ruta de navegación">
+  <ol>
+    {pasos.map(([t, r]) => <li><a href={r}>{t}</a></li>)}
+    <li aria-current="page">{actual}</li>
+  </ol>
+</nav>

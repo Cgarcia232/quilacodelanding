@@ -38,7 +38,7 @@ El sitio ya se puede publicar tal como está. Los textos y datos de la portada e
 2. Péguenla en `sitio.formulario`, en `src/datos.ts`. La clave puede quedar a la vista en la página: solo sirve para enviarles mensajes a ustedes.
 3. Envíense una consulta de prueba desde el sitio. La primera puede caer en spam: márquenla como "no es spam".
 
-El visitante nunca sale de la página: escribe, aprieta "Enviar consulta" y ve un aviso de que llegó. El formulario pide también su correo, así que al contestar el mensaje la respuesta le llega a esa persona. Nada se guarda en el sitio. Sin la clave el formulario no envía: le pide al visitante escribir a `info@quilacode.cl`, y `npm run revisar` lo recuerda.
+El visitante nunca sale de la página: escribe, aprieta "Enviar consulta" y ve un aviso de que llegó. El formulario pide también su correo, y su teléfono de forma opcional, así que al contestar el mensaje la respuesta le llega a esa persona. Nada se guarda en el sitio. Sin la clave el formulario no envía: le pide al visitante escribir a `info@quilacode.cl`, y `npm run revisar` lo recuerda.
 
 **Revisen que los textos sean ciertos para ustedes.** En particular:
 

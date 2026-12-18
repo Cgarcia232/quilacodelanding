@@ -26,6 +26,7 @@ const servicios = await serviciosOrdenados();
     <form id="formulario" novalidate data-entra="sube">
       <label>Tu nombre<input name="nombre" autocomplete="name" required /></label>
       <label>Tu correo, para responderte<input name="correo" type="email" autocomplete="email" required /></label>
+      <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" /></label>
       <input class="trampa" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>
         Sobre qué quieres consultar
@@ -67,6 +68,7 @@ const servicios = await serviciosOrdenados();
   const errores: Record<string, string> = {
     nombre: 'Escribe tu nombre para continuar.',
     correo: 'Escribe un correo válido para poder responderte.',
+    telefono: 'Revisa tu teléfono, por ejemplo +56 9 1234 5678, o déjalo en blanco.',
     mensaje: 'Escribe tu consulta para continuar.',
   };
   let enviando = false;
@@ -91,6 +93,7 @@ const servicios = await serviciosOrdenados();
           from_name: 'Formulario de quilacode.cl',
           name: nombre,
           email: campo('correo').value.trim(),
+          telefono: campo('telefono').value.trim() || 'No lo indicó',
           servicio: campo('servicio').value,
           message: campo('mensaje').value.trim(),
           botcheck: campo('botcheck').checked,
@@ -110,8 +113,15 @@ const servicios = await serviciosOrdenados();
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (enviando) return;
-    const nombres = ['nombre', 'correo', 'mensaje'];
-    const vacios = nombres.filter((n) => !campo(n).value.trim() || (n === 'correo' && !campo(n).checkValidity()));
+    const nombres = ['nombre', 'correo', 'telefono', 'mensaje'];
+    const opcionales = ['telefono'];
+    // El teléfono es opcional; si lo escriben, debe tener entre 8 y 15 dígitos (en Chile son 9, u 11 con el 56)
+    const tel = campo('telefono').value.trim();
+    const digitos = tel.replace(/\D/g, '').length;
+    const malo = (n: string) =>
+      (n === 'correo' && !campo(n).checkValidity()) ||
+      (n === 'telefono' && tel !== '' && (digitos < 8 || digitos > 15 || /[^\d\s+()-]/.test(tel)));
+    const vacios = nombres.filter((n) => (!campo(n).value.trim() && !opcionales.includes(n)) || malo(n));
     for (const n of nombres)
       vacios.includes(n) ? campo(n).setAttribute('aria-invalid', 'true') : campo(n).removeAttribute('aria-invalid');
     if (vacios.length) {

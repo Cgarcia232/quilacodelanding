@@ -13,9 +13,11 @@ const servicios = defineCollection({
     pregunta: z.string(),
     resumen: z.string(),
     incluye: z.array(z.string()),
+    /** Título del carrusel, en palabras simples. `nombre` queda como etiqueta pequeña. */
+    titular: z.string().max(40),
     /** Carrusel de la portada: dibujo de src/components/Icono.astro, una frase y tres ejemplos cortos */
     icono: z.string(),
-    frase: z.string().max(90),
+    frase: z.string().max(100),
     ejemplos: z.array(z.string().max(32)).length(3),
     orden: z.number(),
   }),

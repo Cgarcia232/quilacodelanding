@@ -6,6 +6,7 @@ pregunta: "¿Respondes las mismas preguntas todos los días?"
 resumen: Tus clientes reciben respuesta a toda hora, y a ti te llega solo lo que necesita una persona.
 incluye: ["Preguntas frecuentes", "Estado de pedidos", "Toma de horas", "Derivación a una persona"]
 icono: atencion
+titular: "Clientes atendidos a toda hora"
 frase: "Tus clientes reciben respuesta a toda hora, también de noche."
 ejemplos: ["Respuestas automáticas", "Toma de horas", "Estado del pedido"]
 orden: 4

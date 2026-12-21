@@ -6,6 +6,7 @@ pregunta: "¿Te buscan en internet y no te encuentran?"
 resumen: Sitios y tiendas que cargan rápido, se leen bien en el celular y quedan preparados para aparecer en Google.
 incluye: ["Diseño para tu negocio", "Tienda o catálogo", "Preparada para Google", "Explicación de uso"]
 icono: web
+titular: "Tu negocio en internet"
 frase: "Una página clara, rápida y lista para aparecer en Google."
 ejemplos: ["Página de tu negocio", "Tienda o catálogo", "Hecha para celular"]
 orden: 5

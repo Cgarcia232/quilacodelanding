@@ -43,8 +43,8 @@ const total = String(servicios.length).padStart(2, '0');
       {servicios.map(({ id, data }, i) => (
         <article aria-roledescription="diapositiva" aria-label={`${i + 1} de ${servicios.length}: ${data.nombre}`}>
           <div class="texto">
-            <p class="numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}<span> / {total}</span></p>
-            <h2>{data.nombre}</h2>
+            <p class="numero"><span aria-hidden="true">{String(i + 1).padStart(2, '0')} / {total}</span><span class="etiqueta">{data.nombre}</span></p>
+            <h2>{data.titular}</h2>
             <p class="frase">{data.frase}</p>
             <ul>{data.ejemplos.map((e) => <li>{e}</li>)}</ul>
             <div class="acciones">
@@ -123,8 +123,11 @@ const total = String(servicios.length).padStart(2, '0');
   article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: center; scroll-snap-align: start; scroll-snap-stop: always; }
 
   .numero { font: 600 1rem/1 var(--texto); color: var(--petroleo); font-variant-numeric: tabular-nums; }
-  .numero span { color: #7d9a98; }
-  h2 { margin-top: 0.9rem; font-size: clamp(2.9rem, 5.6vw, 5.8rem); line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: 'opsz' 60; }
+  .numero { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+  .numero span:first-child { color: #7d9a98; }
+  /* El nombre del servicio, como etiqueta: el título explica qué es */
+  .etiqueta { padding: 0.3rem 0.75rem; border-radius: 2rem; background: var(--petroleo); color: var(--blanco); font-size: 0.9rem; }
+  h2 { max-width: 9.5em; margin-top: 0.9rem; font-size: clamp(2.5rem, 4.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: 'opsz' 60; }
   .frase { max-width: 27rem; margin-top: 1.3rem; font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.45; color: #34413f; }
   ul { display: flex; flex-wrap: wrap; gap: 0.45rem; max-width: 30rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
   li { padding: 0.35rem 0.8rem; border-radius: 2rem; background: #ffffffb3; font-size: 0.95rem; font-weight: 500; color: #265053; }

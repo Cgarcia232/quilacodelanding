@@ -6,6 +6,7 @@ pregunta: "¿Revisas el banco para saber quién te pagó?"
 resumen: Tus clientes pagan con tarjeta o transferencia desde tu página o con un enlace, y cada pago queda registrado.
 incluye: ["Ayuda para elegir la pasarela", "Pago en tu web o con enlace", "Cobros mensuales", "Pruebas antes de publicar"]
 icono: pagos
+titular: "Cobra en línea"
 frase: "Cobra con tarjeta o transferencia y cada pago queda registrado."
 ejemplos: ["Pago en tu web", "Links de pago", "Cobros mensuales"]
 orden: 3

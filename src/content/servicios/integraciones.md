@@ -6,7 +6,8 @@ pregunta: "¿Escribes el mismo dato en dos sistemas?"
 resumen: Conectamos tu página, tu inventario, tu facturación y tus planillas para que dejes de copiar datos de un lado a otro.
 incluye: ["Conexión por API", "Tienda con inventario", "Planillas y bases de datos", "Aviso si algo falla"]
 icono: integrar
-frase: "Tus sistemas comparten los datos. Nada se escribe dos veces."
+titular: "Todo conectado, sin copiar datos"
+frase: "Tu página, tu inventario y tus facturas se pasan los datos solos. Nada se escribe dos veces."
 ejemplos: ["Ventas con inventario", "Facturación automática", "Planillas al día"]
 orden: 2
 ---

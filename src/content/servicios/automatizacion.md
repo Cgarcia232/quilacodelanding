@@ -6,6 +6,7 @@ pregunta: "¿Se te pasa avisar, cobrar o recordar?"
 resumen: Avisos, reportes y procesos internos. Lo que hoy repites a mano pasa a hacerse solo.
 incluye: ["Avisos y recordatorios", "Procesos internos", "Reportes programados", "Seguimiento de cotizaciones"]
 icono: procesos
+titular: "Tareas que se hacen solas"
 frase: "Lo que repites todas las semanas pasa a hacerse solo."
 ejemplos: ["Avisos y recordatorios", "Reportes listos", "Seguimiento de pendientes"]
 orden: 1

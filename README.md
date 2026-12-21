@@ -44,7 +44,7 @@ El visitante nunca sale de la página: escribe, aprieta "Enviar consulta" y ve u
 
 **Revisen que los textos sean ciertos para ustedes.** En particular:
 
-- lo que se puede automatizar (`automatizable`): dejen solo lo que ustedes pueden hacer, en especial facturación y atención al cliente;
+- los servicios de la portada (`src/content/servicios/`): dejen solo lo que ustedes ofrecen;
 - que entregan una propuesta con plazo por escrito, muestran avances y enseñan a usar lo que hacen (`etapas`);
 - que atienden a distancia en todo Chile (`preguntas`);
 - lo que prometen las páginas de `src/content/servicios/`, y las pasarelas que nombra `pagos-en-linea.md`.

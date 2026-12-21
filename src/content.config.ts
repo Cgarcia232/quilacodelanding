@@ -13,6 +13,10 @@ const servicios = defineCollection({
     pregunta: z.string(),
     resumen: z.string(),
     incluye: z.array(z.string()),
+    /** Carrusel de la portada: dibujo de src/components/Icono.astro, una frase y tres ejemplos cortos */
+    icono: z.string(),
+    frase: z.string().max(90),
+    ejemplos: z.array(z.string().max(32)).length(3),
     orden: z.number(),
   }),
 });

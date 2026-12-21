@@ -3,8 +3,11 @@ nombre: Automatización
 titulo: Automatización de tareas para pymes en Chile | Quilacode
 descripcion: Automatizamos ventas, avisos, reportes, procesos y atención al cliente para que tu equipo deje de repetir a mano las mismas tareas.
 pregunta: "¿Se te pasa avisar, cobrar o recordar?"
-resumen: Ventas, avisos, reportes y atención al cliente. Lo que hoy repites a mano pasa a hacerse solo.
-incluye: ["Atención automatizada", "Avisos y recordatorios", "Reportes programados", "Seguimiento de cotizaciones"]
+resumen: Avisos, reportes y procesos internos. Lo que hoy repites a mano pasa a hacerse solo.
+incluye: ["Avisos y recordatorios", "Procesos internos", "Reportes programados", "Seguimiento de cotizaciones"]
+icono: procesos
+frase: "Lo que repites todas las semanas pasa a hacerse solo."
+ejemplos: ["Avisos y recordatorios", "Reportes listos", "Seguimiento de pendientes"]
 orden: 1
 ---
 

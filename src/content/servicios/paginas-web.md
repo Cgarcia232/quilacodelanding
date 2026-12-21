@@ -5,7 +5,10 @@ descripcion: Creamos páginas web y tiendas en línea rápidas, que se leen bien
 pregunta: "¿Te buscan en internet y no te encuentran?"
 resumen: Sitios y tiendas que cargan rápido, se leen bien en el celular y quedan preparados para aparecer en Google.
 incluye: ["Diseño para tu negocio", "Tienda o catálogo", "Preparada para Google", "Explicación de uso"]
-orden: 4
+icono: web
+frase: "Una página clara, rápida y lista para aparecer en Google."
+ejemplos: ["Página de tu negocio", "Tienda o catálogo", "Hecha para celular"]
+orden: 5
 ---
 
 Tu página tiene que responder rápido tres preguntas: qué ofreces, si sirve para quien la está mirando y cómo te contactan. Partimos por ahí y después diseñamos.

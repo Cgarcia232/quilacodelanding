@@ -17,7 +17,6 @@ const nombreRed: Record<string, string> = { instagram: 'Instagram', facebook: 'F
     <div>
       <h2>Quilacode</h2>
       <ul>
-        <li><a href={ruta('/#automatizar')}>Qué automatizamos</a></li>
         <li><a href={ruta('/#nosotros')}>Nosotros</a></li>
         <li><a href={ruta('/#preguntas')}>Preguntas frecuentes</a></li>
         {redes.map(([k, u]) => <li><a href={u} rel="me noopener">{nombreRed[k]}</a></li>)}

@@ -3,15 +3,16 @@ import Base from '../layouts/Base.astro';
 import { ruta } from '../lib/util.ts';
 ---
 
-<Base titulo="Página no encontrada | Quilacode" descripcion="Esta dirección no existe en el sitio de Quilacode." indexar={false}>
-  <div class="contenido">
+<Base titulo="Página no encontrada | Quilacode" descripcion="Esta dirección no existe en el sitio de Quilacode." indexar={false} fondoBarra="var(--niebla)">
+  <section class="aviso"><div class="contenido">
     <h1>Esta página no existe</h1>
     <p>Puede que el enlace haya cambiado. Desde el inicio llegas a los servicios y al contacto.</p>
     <a class="boton" href={ruta('/')}>Ir al inicio</a>
-  </div>
+  </div></section>
 </Base>
 
 <style>
+  .aviso { background: var(--niebla); }
   .contenido { padding-block: 6rem 9rem; }
   h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
   p { max-width: 34rem; margin-block: 1.25rem 2rem; font-size: 1.2rem; }

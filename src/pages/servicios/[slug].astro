@@ -35,7 +35,7 @@ const datos = [
 ];
 ---
 
-<Base titulo={data.titulo} descripcion={data.descripcion} datos={datos}>
+<Base fondoBarra="var(--niebla)" titulo={data.titulo} descripcion={data.descripcion} datos={datos}>
   <header class="cabeza">
     <div class="contenido">
       <Migas pasos={[['Inicio', ruta('/')], ['Servicios', ruta('/#servicios')]]} actual={data.nombre} />

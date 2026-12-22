@@ -54,7 +54,7 @@ export const equipo: { id: string; nombre: string; rol: string; linkedin?: strin
   },
   {
     id: 'camila',
-    nombre: 'Camila García Mureira',
+    nombre: 'Camila García Maureira',
     rol: 'Ingeniera en informática',
     linkedin: 'https://www.linkedin.com/in/camila-ignacia-garcia-maureira-844937142/',
     whatsapp: '56987274856',

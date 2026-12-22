@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { equipo, nosotros } from '../datos.ts';
+import { enlaceWhatsapp } from '../lib/util.ts';
 import Araucaria from './Araucaria.astro';
 import Ave from './Ave.astro';
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/equipo/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -59,7 +60,14 @@ const cumbre = 'M0 250 110 196 190 226 330 120 430 188 520 150 640 214 790 92 88
             <div class="datos">
               <h3>{p.nombre}</h3>
               <p>{p.rol}</p>
-              {p.linkedin && <a href={p.linkedin} rel="noopener">LinkedIn</a>}
+              <div class="enlaces">
+                {p.linkedin && <a href={p.linkedin} rel="noopener">LinkedIn<span class="oculto"> de {p.nombre}</span></a>}
+                {p.whatsapp && (
+                  <a href={enlaceWhatsapp(`Hola ${p.nombre.split(' ')[0]}, vi la página de Quilacode y tengo una consulta.`, p.whatsapp)} rel="noopener">
+                    WhatsApp<span class="oculto"> de {p.nombre}</span>
+                  </a>
+                )}
+              </div>
             </div>
           </li>
         );
@@ -125,7 +133,8 @@ const cumbre = 'M0 250 110 196 190 226 330 120 430 188 520 150 640 214 790 92 88
   .datos { margin-top: 1.2rem; }
   h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
   li p { margin-top: 0.3rem; color: var(--petroleo); font-weight: 600; }
-  li a { display: inline-block; margin-top: 0.3rem; padding-block: 0.3rem; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 0.3rem; }
+  li a { display: inline-block; padding-block: 0.45rem; font-weight: 600; }
 
   @media screen and (prefers-reduced-motion: no-preference) {
     .fondo .cerro { transition: translate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }

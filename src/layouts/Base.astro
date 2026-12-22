@@ -6,6 +6,7 @@ import plex from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-w
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import WhatsappFlotante from '../components/WhatsappFlotante.astro';
 import { equipo, sitio } from '../datos.ts';
 import { absoluta, ruta } from '../lib/util.ts';
 
@@ -93,6 +94,7 @@ const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [nego
     <Cabecera />
     <main id="principal"><slot /></main>
     <Pie />
+    <WhatsappFlotante />
     <script>
       import { iniciar } from '../lib/movimiento.ts';
       iniciar();

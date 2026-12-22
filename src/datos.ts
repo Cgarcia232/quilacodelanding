@@ -13,8 +13,11 @@ export const sitio = {
    * Se pide gratis con ese mismo correo. Sin ella el formulario no envía: pide escribir a `email`.
    */
   formulario: 'd9815731-9d8c-4651-8d35-1e109833244f',
-  /** Opcional. Solo números, con código de país: 56912345678. Con '' no se muestra. */
-  whatsapp: '',
+  /**
+   * WhatsApp principal: el del botón flotante y el de "Enviar por WhatsApp" del formulario.
+   * Solo números, con código de país: 56912345678. Con '' no se muestra. El número queda público.
+   */
+  whatsapp: '56987274856',
   titulo: 'Quilacode | Automatiza tu negocio: ventas, inventario y pagos',
   descripcion:
     'Años de experiencia automatizando sistemas en Chile: ventas, inventario, facturación, pagos, atención al cliente y procesos. Cuéntanos qué tarea te quita tiempo.',
@@ -41,9 +44,21 @@ export const nosotros = {
  * Las fotos van en src/assets/equipo/ con el nombre de `id`: sandro.jpg y camila.jpg.
  * Mientras no estén, se muestran las iniciales sobre un paisaje.
  */
-export const equipo: { id: string; nombre: string; rol: string; linkedin?: string }[] = [
-  { id: 'sandro', nombre: 'Sandro Moraga Huaiquilao', rol: 'Ingeniero en informática' },
-  { id: 'camila', nombre: 'Camila García Mureira', rol: 'Ingeniera en informática' },
+export const equipo: { id: string; nombre: string; rol: string; linkedin?: string; whatsapp?: string }[] = [
+  {
+    id: 'sandro',
+    nombre: 'Sandro Moraga Huaiquilao',
+    rol: 'Ingeniero en informática',
+    linkedin: 'https://www.linkedin.com/in/sandro-moraga-9b977422b/',
+    whatsapp: '56958055624',
+  },
+  {
+    id: 'camila',
+    nombre: 'Camila García Mureira',
+    rol: 'Ingeniera en informática',
+    linkedin: 'https://www.linkedin.com/in/camila-ignacia-garcia-maureira-844937142/',
+    whatsapp: '56987274856',
+  },
 ];
 
 /** Ejemplos que recorren la montaña de la portada. Siempre cuatro pasos: [qué pasa, detalle]. */
@@ -100,6 +115,26 @@ export const etapas = [
 export const trabajos: { cliente: string; problema: string; resultado: string; enlace?: string }[] = [];
 
 export const preguntas = [
+  {
+    pregunta: '¿Cuánto cuesta?',
+    respuesta:
+      'Depende de lo que necesites y de cuántos sistemas haya que conectar. Primero conversamos tu caso y después te enviamos una propuesta por escrito con el precio y el plazo. Conversar y recibir la propuesta no tiene costo ni te compromete a nada.',
+  },
+  {
+    pregunta: '¿Cuánto se demora?',
+    respuesta:
+      'Depende del proyecto: una página de presentación toma menos que una tienda con pagos e inventario. El plazo queda por escrito en la propuesta, y durante el trabajo te mostramos avances para que veas cómo va.',
+  },
+  {
+    pregunta: '¿Qué pasa si algo falla después?',
+    respuesta:
+      'Antes de publicar probamos todo contigo, también los casos difíciles, como un pago rechazado. Si después aparece un problema, nos escribes y lo revisamos. En la propuesta queda por escrito qué soporte incluye.',
+  },
+  {
+    pregunta: '¿Necesito saber de tecnología?',
+    respuesta:
+      'No. Tú nos cuentas cómo trabajas y nosotros nos encargamos de la parte técnica. Al terminar te enseñamos a usar lo que hicimos, con palabras simples.',
+  },
   {
     pregunta: '¿Qué necesito para cobrar con tarjeta en mi página?',
     respuesta:

@@ -21,9 +21,9 @@ El sitio ya se puede publicar tal como está. Los textos y datos de la portada e
 
 | Dato | Para qué sirve |
 | --- | --- |
-| `sitio.whatsapp` | `'56912345678'`, solo números. Agrega WhatsApp al contacto, al formulario y al pie. El número queda público. |
+| `sitio.whatsapp` | `'56912345678'`, solo números. Es el WhatsApp principal: el del botón flotante, el de "Enviar por WhatsApp" del formulario y el del pie. El número queda público. |
 | `sitio.redes` | Direcciones completas, con `https://`. |
-| `equipo` | Nombre, cargo y, si quieren, `linkedin: 'https://...'` de cada uno. Salen en "Nosotros". |
+| `equipo` | Nombre, cargo y, si quieren, `linkedin: 'https://...'` y `whatsapp: '569...'` de cada uno. Salen en "Nosotros" y en el contacto. |
 | `trabajos` | Proyectos reales, con permiso del cliente. Al agregar el primero aparece la sección. |
 
 **Fotos del equipo:** guárdalas en `src/assets/equipo/` como `sandro.jpg` y `camila.jpg`. Sirven JPG, PNG o WebP, de 900 px de ancho o más. Se recortan en vertical, así que deja la cara en la mitad de arriba. Mientras no estén, se ven las iniciales sobre un paisaje.

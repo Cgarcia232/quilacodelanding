@@ -1,5 +1,5 @@
 ---
-import { sitio } from '../datos.ts';
+import { equipo, sitio } from '../datos.ts';
 import { enlaceWhatsapp, serviciosOrdenados, telefonoLegible } from '../lib/util.ts';
 import Araucaria from './Araucaria.astro';
 import Ave from './Ave.astro';
@@ -19,8 +19,19 @@ const servicios = await serviciosOrdenados();
       <p class="correo"><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>
       <div class="vias">
         <button class="boton claro copiar" type="button">Copiar el correo</button>
-        {sitio.whatsapp && <a href={enlaceWhatsapp('Hola, los encontré en su página y tengo una consulta.')}>WhatsApp {telefonoLegible(sitio.whatsapp)}</a>}
       </div>
+      {equipo.some((p) => p.whatsapp) && (
+        <ul class="whatsapps">
+          {equipo.filter((p) => p.whatsapp).map((p) => (
+            <li>
+              <a href={enlaceWhatsapp(`Hola ${p.nombre.split(' ')[0]}, vi la página de Quilacode y tengo una consulta.`, p.whatsapp)} rel="noopener">
+                <span>WhatsApp {p.nombre.split(' ')[0]}</span>
+                <strong>{telefonoLegible(p.whatsapp!)}</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
 
     <form id="formulario" novalidate data-entra="sube">
@@ -132,8 +143,12 @@ const servicios = await serviciosOrdenados();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (enviando) return;
-    const nombres = ['nombre', 'correo', 'telefono', 'mensaje'];
+    const submitter = e.submitter as HTMLButtonElement | null;
+    const porWhatsapp = submitter?.value === 'whatsapp';
+    // Por WhatsApp se responde en el mismo chat: no hace falta el correo
+    const nombres = porWhatsapp ? ['nombre', 'telefono', 'mensaje'] : ['nombre', 'correo', 'telefono', 'mensaje'];
     const opcionales = ['telefono'];
+    if (porWhatsapp) campo('correo').removeAttribute('aria-invalid');
     // El teléfono es opcional; si lo escriben, debe tener entre 8 y 15 dígitos (en Chile son 9, u 11 con el 56)
     const tel = campo('telefono').value.trim();
     const digitos = tel.replace(/\D/g, '').length;
@@ -148,8 +163,7 @@ const servicios = await serviciosOrdenados();
       campo(vacios[0]).focus();
       return;
     }
-    const submitter = e.submitter as HTMLButtonElement | null;
-    if (submitter?.value !== 'whatsapp') {
+    if (!porWhatsapp) {
       enviando = true;
       enviar.disabled = true;
       const problema = await revisarCorreo(campo('correo').value.trim());
@@ -164,7 +178,7 @@ const servicios = await serviciosOrdenados();
     }
     const nombre = campo('nombre').value.trim();
     const texto = `Hola, soy ${nombre}.\n\nConsulta sobre: ${campo('servicio').value}.\n\n${campo('mensaje').value.trim()}`;
-    if (submitter?.value === 'whatsapp') {
+    if (porWhatsapp) {
       window.open(`https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
       aviso.textContent = `Abrimos WhatsApp con el mensaje escrito. Si no se abrió, escríbenos a ${correo}.`;
     } else {
@@ -203,6 +217,11 @@ const servicios = await serviciosOrdenados();
   .correo { margin-top: 2rem; font: 600 clamp(1.8rem, 3.1vw, 2.9rem) / 1.1 var(--titulos); letter-spacing: -0.02em; }
   .correo a { text-decoration-thickness: 2px; }
   .vias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.4rem; font-weight: 600; }
+  .whatsapps { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+  .whatsapps a { display: grid; gap: 0.1rem; min-width: 12rem; padding: 0.75rem 1.1rem; border-radius: 0.6rem; background: rgb(255 255 255 / 0.85); color: var(--bosque); text-decoration: none; box-shadow: 0 10px 24px -16px #0b2a2acc; transition: background 0.2s; }
+  .whatsapps a:hover { background: var(--blanco); }
+  .whatsapps span { font-size: 0.95rem; color: var(--petroleo); font-weight: 600; }
+  .whatsapps strong { font-size: 1.15rem; letter-spacing: 0.01em; }
   form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: 0.9rem; background: var(--papel); box-shadow: 0 30px 50px -30px #0b2a2acc; }
   label { display: grid; gap: 0.4rem; font-weight: 600; }
   input, select, textarea { width: 100%; min-height: 3.1rem; padding: 0.65rem 0.85rem; border: 1.5px solid #7d8789; border-radius: 0.4rem; background: var(--blanco); font-weight: 400; }

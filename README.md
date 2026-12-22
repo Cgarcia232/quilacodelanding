@@ -98,6 +98,19 @@ Desde ahí, cada `git push` a `main` publica el cambio solo.
 
 Copia un archivo de `src/content/servicios/`, cambia el nombre y el contenido. Su ilustración se dibuja en `src/components/Muestra.astro`; sin ella se ve un recuadro vacío. El nombre del archivo es la dirección: `soporte.md` queda en `/servicios/soporte/`. `orden` define su lugar en la lista.
 
+### Agregar una guía
+
+Las guías están en `src/content/guias/`, una por archivo, y se publican en `/guias/`. Copia una, cambia el nombre del archivo (es la dirección: `cobros-mensuales.md` queda en `/guias/cobros-mensuales/`) y escribe:
+
+- `titulo`: lo que se ve en Google, hasta 65 letras.
+- `descripcion`: el resumen que muestra Google, entre 50 y 170 letras.
+- `titular` y `resumen`: el título grande y la frase de la lista de guías.
+- `fecha`: el día que se publica, como `2027-01-15`. Si después la cambian, agreguen `actualizada`.
+- `servicio`: el servicio relacionado, con el nombre de su archivo (`pagos-en-linea`).
+- `borrador: true` para dejarla guardada sin publicar.
+
+Escriban sobre lo que les preguntan de verdad los clientes, con palabras simples, y terminen invitando a escribir. Una o dos al mes alcanzan.
+
 ## 7. Aparecer en Google
 
 El sitio ya incluye títulos y descripciones por página, datos estructurados, mapa del sitio, robots.txt, imagen para compartir y una página por servicio. Lo que sigue depende de ustedes, en este orden:

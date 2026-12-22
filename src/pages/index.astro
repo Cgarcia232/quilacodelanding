@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Portada from '../components/Portada.astro';
+import QueHacemos from '../components/QueHacemos.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Trabajos from '../components/Trabajos.astro';
 import Etapas from '../components/Etapas.astro';
@@ -22,6 +23,7 @@ const datos = [
 
 <Base fondoBarra="var(--niebla)" titulo={sitio.titulo} descripcion={sitio.descripcion} datos={datos}>
   <Portada />
+  <QueHacemos />
   <Nosotros />
   <Trabajos />
   <Etapas />

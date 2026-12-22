@@ -41,8 +41,8 @@ const datos = [
       <Migas pasos={[['Inicio', ruta('/')], ['Servicios', ruta('/#servicios')]]} actual={data.nombre} />
       <div class="portadilla">
         <div>
-          <p class="etiqueta">{data.nombre}</p>
-          <h1>{data.titular}</h1>
+          {/* El nombre del servicio es lo que se busca en Google; el titular lo explica en palabras simples */}
+          <h1><span class="etiqueta">{data.nombre}</span> <span class="titular">{data.titular}</span></h1>
           <p class="resumen">{data.resumen}</p>
           <ul class="ejemplos">{data.ejemplos.map((e) => <li>{e}</li>)}</ul>
           <a class="boton" href="#contacto">Consulta tu caso</a>
@@ -79,8 +79,8 @@ const datos = [
   .portadilla { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; margin-top: 2rem; }
   .portadilla :global(.muestra) { min-height: 28rem; box-shadow: 0 1.5rem 3rem -1.5rem rgb(31 50 54 / 0.45); }
   @media (max-width: 60rem) { .portadilla { grid-template-columns: minmax(0, 1fr); } .portadilla :global(.muestra) { min-height: 22rem; } }
-  .etiqueta { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 2rem; background: var(--petroleo); color: var(--blanco); font-size: 0.95rem; font-weight: 600; }
-  h1 { max-width: 11em; margin-top: 1rem; font-size: clamp(2.5rem, 4.6vw, 4.3rem); line-height: 1.03; letter-spacing: -0.02em; }
+  .etiqueta { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 2rem; background: var(--petroleo); color: var(--blanco); font: 600 0.95rem/1.4 var(--texto); letter-spacing: 0; }
+  .titular { display: block; max-width: 11em; margin-top: 1rem; font-size: clamp(2.5rem, 4.6vw, 4.3rem); line-height: 1.03; letter-spacing: -0.02em; }
   .resumen { max-width: 38rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); }
   .ejemplos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.5rem 2rem; padding: 0; list-style: none; }
   .ejemplos li { padding: 0.45rem 0.9rem; border-radius: 2rem; background: rgb(255 255 255 / 0.75); font-size: 0.95rem; font-weight: 500; color: var(--bosque); }

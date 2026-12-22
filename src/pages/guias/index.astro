@@ -1,0 +1,80 @@
+---
+// Lista de guías. Cada guía es un archivo en src/content/guias.
+import Base from '../../layouts/Base.astro';
+import Contacto from '../../components/Contacto.astro';
+import Migas from '../../components/Migas.astro';
+import Araucaria from '../../components/Araucaria.astro';
+import { absoluta, fechaLegible, guiasPublicadas, ruta } from '../../lib/util.ts';
+
+const guias = await guiasPublicadas();
+const datos = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Guías para pymes',
+    url: absoluta('/guias/'),
+    inLanguage: 'es-CL',
+    hasPart: guias.map((g) => ({ '@type': 'Article', headline: g.data.titular, url: absoluta(`/guias/${g.id}/`) })),
+  },
+];
+---
+
+<Base
+  fondoBarra="var(--niebla)"
+  titulo="Guías para automatizar y vender en línea | Quilacode"
+  descripcion="Guías sin tecnicismos para pymes en Chile: cómo cobrar en línea, automatizar tareas, conectar tus sistemas y atender a tus clientes a toda hora."
+  datos={datos}
+>
+  <header class="cabeza">
+    <div class="contenido">
+      <Migas pasos={[['Inicio', ruta('/')]]} actual="Guías" />
+      <h1>Guías para automatizar y vender en línea</h1>
+      <p class="resumen">
+        Lo que nos preguntan los dueños de negocio, explicado sin tecnicismos. Para que decidas con información, nos
+        contrates o no.
+      </p>
+    </div>
+    <svg class="paisaje" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#bfdbd7" d="M0 120 120 84 260 112 420 60 560 104 700 70 860 112 1020 52 1180 98 1320 66 1440 92V170H0Z"></path>
+      <path fill="#8fbfba" d="M0 138 160 112 330 136 520 100 720 132 900 106 1100 136 1290 108 1440 128V170H0Z"></path>
+      <Araucaria x={90} y={150} t={0.6} color="#2f6468" />
+      <Araucaria x={1340} y={152} t={0.55} color="#2f6468" />
+      <path fill="#f4f4f2" d="M0 150C240 132 480 158 720 160S1200 140 1440 152V170H0Z"></path>
+    </svg>
+  </header>
+
+  <div class="contenido lista">
+    <ul>
+      {guias.map(({ id, data }) => (
+        <li>
+          <a href={ruta(`/guias/${id}/`)}>
+            <time datetime={data.fecha.toISOString().slice(0, 10)}>{fechaLegible(data.fecha)}</time>
+            <h2>{data.titular}</h2>
+            <p>{data.resumen}</p>
+            <span>Leer guía</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <Contacto />
+</Base>
+
+<style>
+  .cabeza { position: relative; overflow: hidden; padding-top: 2rem; padding-bottom: clamp(6rem, 11vw, 9.5rem); background: var(--niebla); }
+  .cabeza::before { content: ''; position: absolute; top: -9rem; right: -6rem; width: 26rem; aspect-ratio: 1; border-radius: 50%; background: #faf0d0; opacity: 0.7; }
+  .cabeza .contenido { position: relative; z-index: 1; }
+  .paisaje { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(5rem, 11vw, 10rem); }
+  h1 { max-width: 13em; margin-top: 2rem; font-size: clamp(2.5rem, 4.6vw, 4.3rem); line-height: 1.03; letter-spacing: -0.02em; }
+  .resumen { max-width: 38rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); }
+
+  .lista { padding-block: clamp(2.5rem, 5vw, 4rem) var(--aire); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  a { display: grid; gap: 0.75rem; height: 100%; padding: 1.75rem; border-radius: 1.25rem; background: var(--blanco); box-shadow: 0 0 0 1px var(--linea); text-decoration: none; transition: box-shadow 0.2s, translate 0.2s; }
+  a:hover { box-shadow: 0 0 0 2px var(--petroleo), 0 18px 30px -22px #12282c99; translate: 0 -2px; }
+  time { font-size: 0.9rem; color: var(--tinta-suave); }
+  h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; }
+  p { color: var(--tinta-suave); }
+  span { font-weight: 600; color: var(--petroleo); }
+  span::after { content: ' →'; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { translate: none; } }
+</style>

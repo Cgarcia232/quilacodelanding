@@ -1,0 +1,51 @@
+---
+// Resumen de todos los servicios a la vista, con las palabras que la gente busca en Google.
+// Va justo después de la portada: el carrusel muestra uno a la vez y aquí se ven todos.
+import { sitio } from '../datos.ts';
+import { ruta, serviciosOrdenados } from '../lib/util.ts';
+import Icono from './Icono.astro';
+const servicios = await serviciosOrdenados();
+---
+
+<section class="que-hacemos seccion" aria-labelledby="que-hacemos-titulo">
+  <div class="contenido">
+    <div class="intro">
+      <h2 id="que-hacemos-titulo" data-entra="sube">Automatización, páginas web y pagos en línea para pymes</h2>
+      <p>
+        Desde {sitio.localidad}, en la {sitio.region}, ayudamos a negocios de todo Chile a dejar de hacer a mano lo que un
+        sistema puede hacer solo: tomar pedidos, cobrar, avisar, responder a sus clientes y llevar el inventario.
+        Trabajamos a distancia, por videollamada y correo.
+      </p>
+    </div>
+    <ul>
+      {servicios.map(({ id, data }) => (
+        <li>
+          <a href={ruta(`/servicios/${id}/`)}>
+            <Icono nombre={data.icono} />
+            <strong>{data.nombre}</strong>
+            <span>{data.pregunta}</span>
+            <em>Ver servicio</em>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .que-hacemos { background: var(--papel); }
+  .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); }
+  .intro p { font-size: 1.2rem; line-height: 1.55; color: var(--tinta-suave); }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); padding: 0; list-style: none; }
+  a { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; height: 100%; padding: 1.4rem 1.3rem 1.25rem; border-radius: 1rem; background: var(--blanco); box-shadow: 0 0 0 1px var(--linea); text-decoration: none; transition: box-shadow 0.2s, translate 0.2s; }
+  a:hover { box-shadow: 0 0 0 2px var(--petroleo), 0 18px 30px -22px #12282c99; translate: 0 -2px; }
+  a :global(svg) { width: 2.4rem; height: 2.4rem; color: var(--petroleo); }
+  strong { font: 600 1.3rem/1.2 var(--titulos); letter-spacing: -0.01em; }
+  span { color: var(--tinta-suave); line-height: 1.45; }
+  em { font-style: normal; font-weight: 600; color: var(--petroleo); }
+  em::after { content: ' →'; }
+  a:hover em { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 56rem) { .intro { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { translate: none; } }
+</style>

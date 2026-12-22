@@ -1,0 +1,111 @@
+---
+// Una guía. El texto está en src/content/guias/<nombre>.md
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contacto from '../../components/Contacto.astro';
+import Migas from '../../components/Migas.astro';
+import Araucaria from '../../components/Araucaria.astro';
+import { sitio } from '../../datos.ts';
+import { absoluta, enlaceWhatsapp, fechaLegible, guiasPublicadas, ruta } from '../../lib/util.ts';
+
+export async function getStaticPaths() {
+  return (await guiasPublicadas()).map((guia) => ({ params: { slug: guia.id }, props: { guia } }));
+}
+interface Props { guia: CollectionEntry<'guias'> }
+const { guia } = Astro.props;
+const { data, id } = guia;
+const { Content } = await render(guia);
+const servicio = await getEntry('servicios', data.servicio);
+if (!servicio) throw new Error(`La guía "${id}" nombra el servicio "${data.servicio}", que no existe en src/content/servicios`);
+const otras = (await guiasPublicadas()).filter((g) => g.id !== id).slice(0, 3);
+
+const datos = [
+  {
+    '@type': 'Article',
+    headline: data.titular,
+    description: data.descripcion,
+    datePublished: data.fecha.toISOString().slice(0, 10),
+    dateModified: (data.actualizada ?? data.fecha).toISOString().slice(0, 10),
+    inLanguage: 'es-CL',
+    image: absoluta('/og.png'),
+    mainEntityOfPage: absoluta(`/guias/${id}/`),
+    author: { '@id': absoluta('/#negocio') },
+    publisher: { '@id': absoluta('/#negocio') },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta('/') },
+      { '@type': 'ListItem', position: 2, name: 'Guías', item: absoluta('/guias/') },
+      { '@type': 'ListItem', position: 3, name: data.titular, item: absoluta(`/guias/${id}/`) },
+    ],
+  },
+];
+---
+
+<Base fondoBarra="var(--niebla)" titulo={data.titulo} descripcion={data.descripcion} datos={datos}>
+  <header class="cabeza">
+    <div class="contenido">
+      <Migas pasos={[['Inicio', ruta('/')], ['Guías', ruta('/guias/')]]} actual={data.titular} />
+      <p class="etiqueta">Guía</p>
+      <h1>{data.titular}</h1>
+      <p class="resumen">{data.resumen}</p>
+      <p class="firma">
+        Por el equipo de {sitio.nombre} ·{' '}
+        <time datetime={data.fecha.toISOString().slice(0, 10)}>{fechaLegible(data.fecha)}</time>
+        {data.actualizada && <> · actualizada el <time datetime={data.actualizada.toISOString().slice(0, 10)}>{fechaLegible(data.actualizada)}</time></>}
+      </p>
+    </div>
+    <svg class="paisaje" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#bfdbd7" d="M0 120 120 84 260 112 420 60 560 104 700 70 860 112 1020 52 1180 98 1320 66 1440 92V170H0Z"></path>
+      <path fill="#8fbfba" d="M0 138 160 112 330 136 520 100 720 132 900 106 1100 136 1290 108 1440 128V170H0Z"></path>
+      <Araucaria x={1310} y={152} t={0.6} color="#2f6468" />
+      <Araucaria x={1372} y={154} t={0.42} color="#2f6468" />
+      <path fill="#f4f4f2" d="M0 150C240 132 480 158 720 160S1200 140 1440 152V170H0Z"></path>
+    </svg>
+  </header>
+
+  <div class="contenido cuerpo">
+    <article class="prosa"><Content /></article>
+    <aside>
+      <h2>¿Lo hacemos por ti?</h2>
+      <p>Revisamos tu caso y te decimos qué conviene, por escrito y con plazo.</p>
+      <a class="boton" href="#contacto">Escríbenos</a>
+      {sitio.whatsapp && <a class="whatsapp" href={enlaceWhatsapp(`Hola, leí la guía "${data.titular}" y quiero hacer una consulta.`)} rel="noopener">o por WhatsApp</a>}
+      <p class="servicio">Servicio relacionado: <a href={ruta(`/servicios/${servicio.id}/`)}>{servicio.data.nombre}</a></p>
+      {otras.length > 0 && (
+        <>
+          <h3>Otras guías</h3>
+          <ul>{otras.map((g) => <li><a href={ruta(`/guias/${g.id}/`)}>{g.data.titular}</a></li>)}</ul>
+        </>
+      )}
+    </aside>
+  </div>
+  <Contacto servicio={servicio.id} />
+</Base>
+
+<style>
+  .cabeza { position: relative; overflow: hidden; padding-top: 2rem; padding-bottom: clamp(6rem, 11vw, 9.5rem); background: var(--niebla); }
+  .cabeza::before { content: ''; position: absolute; top: -9rem; right: -6rem; width: 26rem; aspect-ratio: 1; border-radius: 50%; background: #faf0d0; opacity: 0.7; }
+  .cabeza .contenido { position: relative; z-index: 1; }
+  .paisaje { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(5rem, 11vw, 10rem); }
+  .etiqueta { display: inline-block; margin-top: 2rem; padding: 0.3rem 0.8rem; border-radius: 2rem; background: var(--petroleo); color: var(--blanco); font-size: 0.95rem; font-weight: 600; }
+  h1 { max-width: 16em; margin-top: 1rem; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .resumen { max-width: 40rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); }
+  .firma { margin-top: 1.25rem; font-size: 0.95rem; color: var(--tinta-suave); }
+
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 44rem) 19rem; justify-content: space-between; align-items: start; gap: 3rem; padding-block: clamp(2.5rem, 5vw, 4rem) var(--aire); }
+  .prosa { padding: clamp(1.75rem, 4vw, 3rem); border-radius: 1.25rem; background: var(--blanco); box-shadow: 0 0 0 1px var(--linea); }
+  aside { position: sticky; top: 6rem; display: grid; gap: 0.9rem; padding: 1.75rem; border-radius: 1.25rem; background: var(--bosque); color: var(--blanco); }
+  aside h2 { font-size: 1.5rem; color: var(--laguna-clara); }
+  aside p { color: #d5e2e0; }
+  aside .boton { justify-content: center; background: var(--laguna); color: var(--bosque); }
+  aside .boton:hover { background: var(--laguna-clara); }
+  .whatsapp { justify-self: center; font-weight: 600; }
+  .servicio { padding-top: 0.9rem; border-top: 1px solid var(--linea-oscura); font-size: 0.95rem; }
+  .servicio a { font-weight: 600; color: var(--laguna-clara); }
+  aside h3 { margin-top: 0.5rem; font: 600 1rem/1.4 var(--texto); letter-spacing: 0; color: var(--laguna-clara); }
+  aside ul { margin: 0; padding: 0; list-style: none; }
+  aside li + li { margin-top: 0.5rem; }
+  @media (max-width: 60rem) { .cuerpo { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+</style>

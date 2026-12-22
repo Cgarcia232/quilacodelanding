@@ -20,3 +20,12 @@ export const absoluta = (r: string) => new URL(ruta(r), import.meta.env.SITE).hr
 export async function serviciosOrdenados() {
   return (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 }
+
+/** Guías publicadas, de la más nueva a la más antigua. */
+export async function guiasPublicadas() {
+  return (await getCollection('guias', (g) => !g.data.borrador)).sort((a, b) => +b.data.fecha - +a.data.fecha);
+}
+
+/** 2026-12-21 -> 21 de diciembre de 2026 */
+export const fechaLegible = (f: Date) =>
+  f.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
